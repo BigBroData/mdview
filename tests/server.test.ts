@@ -49,6 +49,14 @@ describe("routes", () => {
     expect(await res.text()).toBe("# Hello\n\n![p](./pic.png)\n");
   });
 
+  test("/version returns the version from package.json", async () => {
+    const res = await get("/version");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/plain");
+    const { version } = await Bun.file(new URL("../package.json", import.meta.url)).json();
+    expect(await res.text()).toBe(version);
+  });
+
   test("assets next to the document are served with a mime type", async () => {
     const res = await get("/assets/pic.png");
     expect(res.status).toBe(200);

@@ -94,21 +94,23 @@ describe("start screen commands", () => {
 });
 
 describe("start screen mark", () => {
+  const bareCaps = {
+    open: false,
+    create: false,
+    drop: false,
+    tabs: false,
+    edit: false,
+    saveAs: false,
+    quit: false,
+  };
+
   test("the application icon stands beside the name", async () => {
     const { JSDOM } = await import("jsdom");
     const { createStartScreen } = await import("../src/client/start-screen.ts");
     const previous = globalThis.document;
     globalThis.document = new JSDOM("").window.document;
     try {
-      const screen = createStartScreen({
-        open: false,
-        create: false,
-        drop: false,
-        tabs: false,
-        edit: false,
-        saveAs: false,
-        quit: false,
-      });
+      const screen = createStartScreen(bareCaps);
       const brand = screen.querySelector(".start__head .start__brand");
       expect(brand?.children[0]?.className).toBe("start__icon");
       expect(brand?.querySelector(".start__icon svg path")).not.toBeNull();
@@ -116,6 +118,23 @@ describe("start screen mark", () => {
       const head = screen.querySelector(".start__head");
       expect(head?.children[1]?.textContent).toBe("Markdown viewer and editor");
       expect(head?.children[2]?.textContent).toBe("by BigBroData (MIT)");
+    } finally {
+      globalThis.document = previous;
+    }
+  });
+
+  test("the version badge stands beside the name only once the host reports one", async () => {
+    const { JSDOM } = await import("jsdom");
+    const { createStartScreen } = await import("../src/client/start-screen.ts");
+    const previous = globalThis.document;
+    globalThis.document = new JSDOM("").window.document;
+    try {
+      expect(createStartScreen(bareCaps).querySelector(".start__version")).toBeNull();
+      const screen = createStartScreen(bareCaps, undefined, "0.4.0");
+      const brand = screen.querySelector(".start__head .start__brand");
+      expect(brand?.children[1]?.textContent).toBe("mdview");
+      expect(brand?.children[2]?.className).toBe("start__version");
+      expect(brand?.children[2]?.textContent).toBe("0.4.0");
     } finally {
       globalThis.document = previous;
     }

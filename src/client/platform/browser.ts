@@ -24,6 +24,14 @@ export function createBrowserPlatform(): Platform {
 
   return {
     assetBase: "/assets",
+    async version() {
+      try {
+        const response = await fetch("/version", { cache: "no-store" });
+        return response.ok ? (await response.text()).trim() : "";
+      } catch {
+        return ""; // the server may be gone; the version is only a label
+      }
+    },
     initial: () => fetchDocument(),
     reload: () => fetchDocument(),
     openPath: (path) => fetchDocument(path),

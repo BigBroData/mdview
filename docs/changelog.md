@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 — (unreleased)
+- Added: the running version on the start screen (a badge beside the name) and in the shortcuts window (F1). Each host
+  reports its own truth: the desktop app takes it from `tauri.conf.json`, the browser stage from `package.json`.
+
 ## 0.3.0 — version 3 (2026-11-03): editor polish, HTML and diagrams
 - Added: new file (Ctrl+N), "Save as" (Ctrl+Shift+S), saving a copy of a file while reading, a draggable divider between the editor and
   the preview, an editor-only mode (Ctrl+Shift+E), highlighting of the line with the cursor, a tidier search bar.

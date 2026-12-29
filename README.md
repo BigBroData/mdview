@@ -55,7 +55,8 @@ The screenshots show the demo document, [docs/demo.md](docs/demo.md): open it wi
 - One window per user: `mdview other.md` while a window is open adds a tab to it. Drag and drop, `Ctrl+O` and selecting several files
   in the file manager do the same. `Ctrl+click` (or middle click) on a link opens it in a new tab.
 - `Ctrl+W` closes a tab (closing the last one leaves the start screen); `Ctrl+Q` quits and asks about unsaved changes.
-- `F1` (or `?`) shows every command with its keys over the document. The start screen shows the same list.
+- `F1` (or `?`) shows every command with its keys over the document. The start screen shows the same list, and both carry
+  the running version, so you always know which mdview you are looking at.
 
 ## Install
 

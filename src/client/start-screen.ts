@@ -196,8 +196,15 @@ const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria
   <rect x="46" y="93" width="26" height="4" rx="2" fill="#c4c9d0"/>
 </svg>`;
 
-/** Builds the start screen; `onOpen` is the action of the main button (absent: no button, the host cannot open files). */
-export function createStartScreen(caps: Capabilities, onOpen?: () => void): HTMLElement {
+/**
+ * Builds the start screen; `onOpen` is the action of the main button (absent: no button, the host
+ * cannot open files). `version` puts a badge beside the name once the host reports one.
+ */
+export function createStartScreen(
+  caps: Capabilities,
+  onOpen?: () => void,
+  version = "",
+): HTMLElement {
   const root = document.createElement("section");
   root.className = "start";
 
@@ -212,6 +219,12 @@ export function createStartScreen(caps: Capabilities, onOpen?: () => void): HTML
   name.className = "start__name";
   name.textContent = "mdview";
   brand.append(icon, name);
+  if (version) {
+    const badge = document.createElement("span");
+    badge.className = "start__version";
+    badge.textContent = version;
+    brand.append(badge);
+  }
   const tagline = document.createElement("p");
   tagline.className = "start__tagline";
   tagline.textContent = "Markdown viewer and editor";

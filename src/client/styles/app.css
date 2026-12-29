@@ -565,6 +565,17 @@ p > img:only-child {
   line-height: 1.2;
 }
 
+/* The version badge beside the name, once the host reports a version. */
+.start__version {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
 /* The icon beside the name. */
 .start__brand {
   display: flex;
@@ -771,6 +782,14 @@ p > img:only-child {
   padding-top: 0;
   border-top: 0;
   column-gap: 1.5rem;
+}
+
+/* The version line at the bottom of the shortcuts window. */
+.help__version {
+  margin: 0.9rem 0 0;
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  text-align: right;
 }
 
 .help__box .start__group:last-child {

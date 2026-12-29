@@ -562,3 +562,13 @@ The owner decided to publish the project on GitHub himself and wants it to be us
   Browser mode (`bun run start`) stays as the third, lightest option.
 - **Release notes** for the package are in `docs/release-0.3.0.md` (highlights, install, SHA-256 of the file, known limitations); the text can be pasted into the GitHub release.
 - Left as a placeholder: the repository address (`<repository-url>` in the README) until the owner has one.
+
+## Version in the UI (version 4)
+
+The owner could not tell which build he was running, so the version now stands on the start screen (a quiet badge beside
+the name) and at the bottom of the shortcuts window (F1). **Each stage reports its own truth**: the desktop app asks Tauri
+(`getVersion()`, which reads `tauri.conf.json` — the number the `.deb` installs), the browser stage fetches `/version`,
+where the Bun server answers from `package.json`. No third copy of the number was introduced (no build-time string
+injection into the bundle), and a release script keeps the two files in sync (planned for this release, after ntfy's
+practice of one build command). A host that cannot answer yields an empty string and the UI simply omits the badge — the
+version is a label, not a dependency.

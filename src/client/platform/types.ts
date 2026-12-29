@@ -24,6 +24,8 @@ export interface Platform {
   watch(onChange: () => void): void;
   /** URL prefix under which files next to the document are served. */
   assetBase: string;
+  /** The version this host runs (tauri.conf.json / package.json); empty when unknown. */
+  version(): Promise<string>;
   /** Shows a file picker and opens the chosen document; absent where impossible. */
   openFile?: () => Promise<Document | null>;
   /** Reports documents dropped onto the window; absent where impossible. */

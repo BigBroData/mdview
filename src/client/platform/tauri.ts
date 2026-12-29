@@ -1,3 +1,4 @@
+import { getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { open, save } from "@tauri-apps/plugin-dialog";
@@ -18,6 +19,8 @@ export function createTauriPlatform(): Platform {
 
   return {
     assetBase: tauriAssetBase(navigator.userAgent),
+    // The bundled app reports the version of tauri.conf.json — what the .deb installs.
+    version: () => getVersion(),
     initial: () => invoke<Document | null>("initial_document").then(track),
     reload: () => invoke<Document | null>("read_document").then(track),
     openLink: (href) => openPath(resolveRelative(currentPath, href)),

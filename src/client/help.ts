@@ -2,8 +2,8 @@ import { type Capabilities, createCommandList } from "./start-screen.ts";
 
 /**
  * The keyboard shortcuts window: F1 (or `?` while reading) shows every command with its keys,
- * the same list as the start screen, over whatever document is open. Esc, F1 or a click outside
- * the box closes it. Nothing typed in it reaches the page behind.
+ * the same list as the start screen, over whatever document is open, plus the running version.
+ * Esc, F1 or a click outside the box closes it. Nothing typed in it reaches the page behind.
  */
 export interface Help {
   isOpen(): boolean;
@@ -11,7 +11,7 @@ export interface Help {
   close(): void;
 }
 
-export function createHelp(caps: () => Capabilities): Help {
+export function createHelp(caps: () => Capabilities, version: () => string = () => ""): Help {
   let overlay: HTMLElement | undefined;
   let previous: HTMLElement | null = null;
 
@@ -41,6 +41,13 @@ export function createHelp(caps: () => Capabilities): Help {
     note.className = "modal__note";
     note.textContent = "F1 or Esc closes this window.";
     box.append(title, note, createCommandList(caps()));
+    const app = version();
+    if (app) {
+      const line = document.createElement("p");
+      line.className = "help__version";
+      line.textContent = `mdview ${app}`;
+      box.append(line);
+    }
     shade.append(box);
 
     shade.addEventListener("keydown", (event) => {

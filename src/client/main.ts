@@ -117,6 +117,8 @@ const editing = createEditing({
 });
 let lastText: string | null = null;
 let currentPath = "";
+/** Filled once at start from the host; shown on the start screen and in the shortcuts window. */
+let appVersion = "";
 
 /** Raw HTML of a document passes through this (src/render/sanitize.ts). */
 const sanitizeHtml = createHtmlSanitizer(DOMPurify);
@@ -426,7 +428,7 @@ function capabilities(): Capabilities {
   };
 }
 
-const help = createHelp(capabilities);
+const help = createHelp(capabilities, () => appVersion);
 
 function showEmptyState(): void {
   const openFile = platform.openFile;
@@ -437,7 +439,7 @@ function showEmptyState(): void {
           await openInTab(openFile, "");
         })
     : undefined;
-  doc.replaceChildren(createStartScreen(caps, onOpen));
+  doc.replaceChildren(createStartScreen(caps, onOpen, appVersion));
   scroller.scrollTop = 0;
 }
 
@@ -766,12 +768,15 @@ new ResizeObserver(relayout).observe(doc);
 window.addEventListener("resize", relayout);
 
 void (async () => {
+  // The version is only a label: fetch it in parallel, never ahead of the first document.
+  const versionPromise = platform.version().catch(() => "");
   let initial: Document | null = null;
   try {
     initial = await platform.initial();
   } catch (error) {
     showStatus(String(error));
   }
+  appVersion = await versionPromise;
   if (!initial) {
     showEmptyState();
     return;

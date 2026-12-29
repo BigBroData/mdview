@@ -13,6 +13,7 @@ import { watchDocument } from "./watch.ts";
  *   GET /client.css     application styles
  *   GET /doc            raw Markdown text (UTF-8) — the browser renders it
  *   GET /doc?open=<p>   switch to another Markdown file (a link followed in the page)
+ *   GET /version        the app version (from package.json) for the start screen and F1
  *   GET /themes         the user's theme files (~/.config/mdview/themes/*.css) as JSON
  *   GET /events         Server-Sent Events: "changed" when the file is saved
  *   GET /assets/<path>  files next to the document (images), confined to its folder
@@ -67,6 +68,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
 
   let stopWatching = watchDocument(file, () => broadcast("changed"));
   const heartbeat = setInterval(() => broadcast("ping"), HEARTBEAT_MS);
+  const appVersion = await packageVersion();
 
   const server = Bun.serve({
     hostname: "127.0.0.1",
@@ -100,6 +102,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
         if (requested === null) return serveDocument(file);
         return openDocument(request, requested);
       }
+      if (path === "/version") return text(appVersion, "text/plain; charset=utf-8");
       if (path === "/themes") return serveThemes(request);
       if (path === "/events") return serveEvents();
       if (path.startsWith("/assets/")) {
@@ -235,4 +238,16 @@ export function escapeHtml(value: string): string {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+/** The version shown in the UI; the same number the .deb and the git tag carry. */
+async function packageVersion(): Promise<string> {
+  try {
+    const json = (await Bun.file(new URL("../../package.json", import.meta.url)).json()) as {
+      version?: string;
+    };
+    return json.version ?? "";
+  } catch {
+    return ""; // the version is only a label; the server must start without it
+  }
 }
