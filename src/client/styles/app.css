@@ -376,6 +376,46 @@ pre > code {
   padding: 0;
 }
 
+/* Fences and mermaid blocks are wrappers; the copy button sits on the wrapper's corner,
+   so it stays put while wide code scrolls underneath. */
+.code-block,
+.mermaid-block {
+  position: relative;
+}
+
+/* Quiet until the code is wanted: hover/focus reveals it, a copy leaves it lit for a moment. */
+.code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.code-block:hover .code-copy,
+.mermaid-block:hover .code-copy,
+.code-copy:focus-visible,
+.code-copy[data-copied] {
+  opacity: 1;
+}
+
+.code-copy:hover {
+  background: var(--accent-soft);
+}
+
+.code-copy[data-copied] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* MDX module lines, JSX tags and YAML front matter: shown, but quiet */
 pre.mdx-esm,
 pre.front-matter {
@@ -1206,43 +1246,6 @@ mark.search-hit--current {
 
 /* ---------- editor (edit mode, Ctrl+E) ---------- */
 
-/*
- * While editing, the editor takes the left edge and the contents panel crosses over to the
- * right of the text it describes; the reading column stays between them. Plain CSS order:
- * the DOM, and with it the tab order, stay as they are (deliberate, see docs/decisions.md).
- */
-:root[data-mode="edit"] .editor {
-  order: 0;
-}
-:root[data-mode="edit"] .editor__split {
-  order: 1;
-}
-:root[data-mode="edit"] .scroller {
-  order: 2;
-}
-:root[data-mode="edit"] .toc__split {
-  order: 3;
-}
-:root[data-mode="edit"] .toc {
-  order: 4;
-  /* The panel now sits on the right: its divider line moves with it, and its
-     inner padding and entry accents are mirrored for the right side. */
-  border-right: none;
-  border-left: 1px solid var(--rule);
-  padding: 1.25rem 0.75rem 2rem 0.5rem;
-}
-:root[data-mode="edit"] .toc__item {
-  border-left-color: transparent;
-  border-right: 2px solid transparent;
-  border-radius: 0.3rem 0 0 0.3rem;
-}
-:root[data-mode="edit"] .toc__item--current {
-  border-right-color: var(--accent);
-}
-:root[data-mode="edit"] .outline {
-  order: 5;
-}
-
 /* The bar between panes: a wide grab area that takes no room, a thin line that shows on hover. */
 .toc__split,
 .editor__split {
@@ -1309,6 +1312,44 @@ mark.search-hit--current {
 :root[data-mode="edit"][data-preview="off"] .editor {
   flex: 1 1 0;
   border-right: none;
+}
+
+/*
+ * While editing, the editor takes the left edge and the contents panel crosses over to the
+ * right of the text it describes; the reading column stays between them. Plain CSS order:
+ * the DOM, and with it the tab order, stay as they are (deliberate, see docs/decisions.md).
+ * Kept after the base rules above, so specificity only ascends.
+ */
+:root[data-mode="edit"] .editor {
+  order: 0;
+}
+:root[data-mode="edit"] .editor__split {
+  order: 1;
+}
+:root[data-mode="edit"] .scroller {
+  order: 2;
+}
+:root[data-mode="edit"] .toc__split {
+  order: 3;
+}
+:root[data-mode="edit"] .toc {
+  order: 4;
+  /* The panel now sits on the right: its divider line moves with it, and its
+     inner padding and entry accents are mirrored for the right side. */
+  border-right: none;
+  border-left: 1px solid var(--rule);
+  padding: 1.25rem 0.75rem 2rem 0.5rem;
+}
+:root[data-mode="edit"] .toc__item {
+  border-left-color: transparent;
+  border-right: 2px solid transparent;
+  border-radius: 0.3rem 0 0 0.3rem;
+}
+:root[data-mode="edit"] .toc__item--current {
+  border-right-color: var(--accent);
+}
+:root[data-mode="edit"] .outline {
+  order: 5;
 }
 
 .editor__button[aria-pressed="false"] {
@@ -1555,6 +1596,7 @@ mark.search-hit--current {
   .toc__split,
   .editor,
   .editor__split,
+  .code-copy,
   .modal {
     display: none;
   }

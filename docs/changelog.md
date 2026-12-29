@@ -8,6 +8,10 @@
 - Changed: contents panel entries wrap instead of being cut off with an ellipsis; the "cut off" tooltip is gone with them.
 - Added: the contents panel's width can be dragged by its own divider (double click resets it, `←` `→` move it by 16 px),
   remembered between runs like the editor/preview divider it shares its mechanics with.
+- Added: a copy button on every code block (including mermaid and other fenced sources). It shows on hover, copies the
+  exact text (async clipboard API with a legacy fallback) and confirms with a short "Copied" state and a status-bar
+  note. The button is injected by the viewer after sanitizing, and the attributes it reads (`data-source`,
+  `data-state`) are forbidden in documents, so a page can neither carry a button nor forge what it copies.
 
 ## 0.3.0 — version 3 (2026-11-03): editor polish, HTML and diagrams
 - Added: new file (Ctrl+N), "Save as" (Ctrl+Shift+S), saving a copy of a file while reading, a draggable divider between the editor and

@@ -70,6 +70,15 @@ export function segmentsFor(nodeLengths: readonly number[], matches: readonly Ra
   return segments;
 }
 
+/**
+ * Only the document's own text is searched. KaTeX duplicates every formula (MathML for screen
+ * readers + HTML) and marking inside it breaks the layout; the viewer's own buttons (code-copy)
+ * live inside the document too, and their labels would be phantom matches.
+ */
+export function searchable(parent: Element | null): boolean {
+  return parent !== null && parent.closest(".katex, .code-copy, script, style") === null;
+}
+
 // --- DOM part -------------------------------------------------------------
 
 function must<T>(element: T | null): T {
@@ -110,12 +119,7 @@ export function createSearch(
   function textNodes(): Text[] {
     const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
-        const parent = node.parentElement;
-        if (!parent) return NodeFilter.FILTER_REJECT;
-        // KaTeX duplicates every formula (MathML for screen readers + HTML);
-        // marking inside it breaks the layout. Formulas are not searched.
-        if (parent.closest(".katex, script, style")) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
+        return searchable(node.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       },
     });
     const nodes: Text[] = [];

@@ -603,3 +603,27 @@ Two accepted limits, both reversible with a double click. **Arrow direction**: `
 separator convention), so in edit mode — where the panel stands right of the divider — the frame visibly moves left,
 mirrored against reading mode. **Absolute bounds**: 192…480 px ignore the window size, so on a narrow (641–800 px)
 window the keyboard can still squeeze the reading column; the pointer cannot — it stops at the window edge.
+
+## The copy button on code blocks (version 4)
+
+Every fenced block - plain code and mermaid sources alike - gains a **Copy** button. Three constraints shaped it.
+**Sanitizing**: the button must never come from a document, because DOMPurify forbids `<button>` in user HTML
+(sanitize.ts); so the renderer only adds a neutral wrapper (`<div class="code-block">`, the `table-wrap` pattern, a
+class the sanitizer keeps), and the viewer injects the real button from the DOM after every render - the same hook
+diagrams.ts uses. **Geometry**: the button is absolutely positioned on the wrapper, not inside the `<pre>`, so wide
+horizontally scrolling code passes under it instead of dragging it away; the wrapper is transparent, so margins keep
+collapsing through it and spacing does not change. **Scroll sync**: the editor's preview aligns itself by
+`:scope > [data-line]` direct children, so the fence's `data-line` moves from the code tag onto the wrapper (where the
+table's already sits) - fenced blocks now work as sync anchors too, which they silently never were (the code tag is not
+a direct child). Copying prefers the async clipboard API and falls back to the legacy `execCommand` through a throw-away
+textarea; a host where both fail stays quiet (no false "Copied"). A drawn diagram copies the source kept in its
+`data-source` attribute, and its button is hung again after every redraw. The status line confirms, the button itself
+stays lit for a moment - and the button never prints.
+
+**Addition: keyboard reachability of the copy button.** The button's quiet-until-hover style also has a
+`:focus-visible` branch, but the app owns plain `Tab` (it switches tabs, main.ts), so the focus never lands on the
+button by keyboard: the branch is there for completeness (a click focuses the button in some hosts), not as a promise.
+The documents say "on hover" only. Related hardening from the review: `data-source`/`data-state` are now forbidden in
+sanitized documents (FORBID_ATTR) - they are the viewer's runtime marks, and a forged `data-source` would put other
+text on the clipboard than what is on the screen; the search filter skips the button labels (`searchable()`), so they
+cannot become phantom matches; and only one button shows "Copied" at a time.

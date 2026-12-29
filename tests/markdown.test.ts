@@ -33,8 +33,11 @@ describe("renderMarkdown on the fixture", () => {
   });
 
   test("code is highlighted when the language is known and escaped otherwise", () => {
-    expect(html).toContain('<code class="language-python"><span class="hljs-keyword">def</span>');
+    expect(html).toContain(
+      '<div class="code-block"><pre><code class="language-python"><span class="hljs-keyword">def</span>',
+    );
     expect(html).toContain('<code class="language-unknownlang">&lt;b&gt;not html&lt;/b&gt;');
+    expect(html).toContain("</code></pre>\n</div>");
   });
 
   test("raw HTML is shown as text, not executed", () => {

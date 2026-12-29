@@ -2,6 +2,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import DOMPurify from "dompurify";
 import { isMdxName, renderMarkdown } from "../render/markdown.ts";
 import { createHtmlSanitizer } from "../render/sanitize.ts";
+import { createCodeCopy } from "./code-copy.ts";
 import { createDiagrams } from "./diagrams.ts";
 import { createEditing } from "./editing.ts";
 import { createHelp } from "./help.ts";
@@ -75,12 +76,15 @@ const status = mustFind("status");
 const outline = createOutline(mustFind("outline"), doc, scroller);
 const search = createSearch(mustFind("search"), doc, scroller, outline);
 const toc = createToc(mustFind("toc"), doc, scroller, (id) => jumpToAnchor(id));
+// Every code block carries a copy button; a drawn diagram needs its button hung again.
+const codeCopy = createCodeCopy({ root: doc, status: (message) => showStatus(message, 1200) });
 // ```mermaid blocks become pictures once the library has loaded; the page is taller afterwards.
 const diagrams = createDiagrams({
   root: doc,
   onLayout() {
     outline.update();
     toc.update();
+    codeCopy.update();
   },
 });
 const platform: Platform = isTauri() ? createTauriPlatform() : createBrowserPlatform();
@@ -154,6 +158,7 @@ function render(document_: Document, options: RenderOptions = {}): void {
   outline.update();
   toc.update();
   diagrams.update();
+  codeCopy.update();
   search.refresh(); // the old <mark>s went away with the old HTML
   // Keyboard scrolling (PgDn, Space, arrows) goes to the focused scroller.
   if (document.activeElement === document.body) scroller.focus({ preventScroll: true });

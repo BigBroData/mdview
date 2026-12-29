@@ -79,3 +79,22 @@ describe("segmentsFor", () => {
     ]);
   });
 });
+
+describe("which text the search sees", () => {
+  test("the viewer's own buttons are not searchable text", async () => {
+    const { JSDOM } = await import("jsdom");
+    const { searchable } = await import("../src/client/search.ts");
+    const dom = new JSDOM("");
+    const doc = dom.window.document;
+    const block = doc.createElement("div");
+    block.className = "code-block";
+    block.innerHTML = 'let a = 1;<button class="code-copy">Copy</button>';
+    doc.body.append(block);
+    const code = block.querySelector("code") ?? block;
+    expect(searchable(code.parentElement)).toBe(true); // the code itself is searchable
+    const button = block.querySelector("button");
+    expect(searchable(button)).toBe(false); // its label would be a phantom match
+    expect(searchable(button?.firstChild?.parentElement ?? null)).toBe(false);
+    expect(searchable(null)).toBe(false);
+  });
+});

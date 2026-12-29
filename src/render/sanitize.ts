@@ -103,6 +103,10 @@ export function createHtmlSanitizer(purify: Purify): (html: string, assetBase?: 
     return purify.sanitize(html, {
       USE_PROFILES: { html: true, svg: true, mathMl: true },
       FORBID_TAGS: FORBIDDEN_TAGS,
+      // `data-source`/`data-state` are the viewer's own runtime marks (a diagram's copyable
+      // source, its draw state); a document must not forge them - a forged source is what
+      // the copy button puts on the clipboard while other text is on the screen.
+      FORBID_ATTR: ["data-source", "data-state"],
       ADD_ATTR: ["data-line"],
       ALLOWED_URI_REGEXP: ALLOWED_URI,
     });

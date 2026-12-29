@@ -83,7 +83,18 @@ export function createRenderer(options: { mdx?: boolean; html?: boolean } = {}):
       const mark = line === null || line === undefined ? "" : ` data-line="${line}"`;
       return `<div class="mermaid-block"${mark}><pre><code>${md.utils.escapeHtml(token.content)}</code></pre></div>\n`;
     }
-    return fence ? fence(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options);
+    // Every other fence is wrapped so the viewer can hang its copy button on the wrapper
+    // (client/code-copy.ts): the button must not scroll away with wide code. `data-line`
+    // moves onto the wrapper, like on table-wrap, so the editor's preview finds its anchors.
+    const line = token?.attrGet("data-line");
+    // The wrapper takes the mark; the code tag must not repeat it (markdown-it 15 has no attrDel).
+    const at = token?.attrIndex("data-line") ?? -1;
+    if (at >= 0) token?.attrs?.splice(at, 1);
+    const inner = fence
+      ? fence(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options);
+    const mark = line === null || line === undefined ? "" : ` data-line="${line}"`;
+    return `<div class="code-block"${mark}>${inner}</div>\n`;
   };
   // Remember that raw HTML was used, so only such pages pay for sanitizing.
   for (const name of ["html_block", "html_inline"] as const) {

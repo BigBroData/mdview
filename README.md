@@ -20,7 +20,8 @@ The screenshots show the demo document, [docs/demo.md](docs/demo.md): open it wi
 
 - GitHub-flavoured Markdown: tables, task lists, strikethrough, autolinks.
 - Math with KaTeX: `$inline$`, `$$display$$` and ` ```math ` blocks.
-- Code highlighting (highlight.js, the common languages).
+- Code highlighting (highlight.js, the common languages) and a **Copy** button on every block (``` fences and diagram
+  sources): it shows on hover, copies the exact text and confirms with a short "Copied".
 - **Mermaid diagrams** (` ```mermaid `), drawn in the colours of the current theme. The library loads only in a document
   that has a diagram; a mistake in a diagram leaves the code and the reason instead of breaking the page.
 - **Raw HTML** (`<kbd>`, `<details>`, `<img width=…>`, tables) is cleaned by DOMPurify with extra restrictions: no `<style>`,
