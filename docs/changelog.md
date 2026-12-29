@@ -12,6 +12,9 @@
   exact text (async clipboard API with a legacy fallback) and confirms with a short "Copied" state and a status-bar
   note. The button is injected by the viewer after sanitizing, and the attributes it reads (`data-source`,
   `data-state`) are forbidden in documents, so a page can neither carry a button nor forge what it copies.
+- Added: a release is one local command (`scripts/release.ts`): checks, a version bump everywhere it lives (three
+  configs and the README), the changelog, the `.deb`, its SHA-256 and the git tag — after ntfy's release practice,
+  publishing nothing. Commits go through a pre-commit hook that runs `bun run check`.
 
 ## 0.3.0 — version 3 (2026-11-03): editor polish, HTML and diagrams
 - Added: new file (Ctrl+N), "Save as" (Ctrl+Shift+S), saving a copy of a file while reading, a draggable divider between the editor and

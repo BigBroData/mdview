@@ -232,6 +232,7 @@ src/server/   command line, HTTP server, file watching, client build
 src/client/   the page: styles and browser code; platform/ is the "browser or Tauri" layer
 src-tauri/    the Tauri 2 shell (Rust), package config, .desktop template
 tests/        bun test; tests/fixtures holds sample documents
+scripts/      release.ts: one local release command (version, changelog, .deb, tag)
 docs/         decisions.md (why it is like this), backlog.md (what is postponed),
               changelog.md, themes.md, demo.md, images/
 ```
@@ -242,6 +243,23 @@ bun test           # tests only
 bun run build      # the static client into dist/
 bun run desktop:dev   # a development window with a live-rebuilt client
 cd src-tauri && cargo test   # tests of the Rust shell
+```
+
+Every commit goes through the pre-commit hook, which runs the same `bun run check`. Git does not version hooks, so
+after cloning restore it once:
+
+```bash
+printf '#!/bin/sh\ncd "$(git rev-parse --show-toplevel)" || exit 1\nexec bun run check\n' \
+  > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+```
+
+A release is one command, after ntfy's practice but strictly local: it re-runs the checks, bumps the version everywhere
+it lives (`package.json`, `tauri.conf.json`, `Cargo.toml`, the README), turns the hand-written "(unreleased)" changelog
+section into the release one (or generates it from the commit subjects), builds the `.deb`, writes its SHA-256 next to
+it and sets the `vX.Y.Z` tag — nothing is pushed:
+
+```bash
+bun run scripts/release.ts 0.4.0 --theme "…"   # --dry-run rehearses without writing or building the package
 ```
 
 ## License
