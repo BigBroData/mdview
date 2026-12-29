@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1 — version 5 (2026-12-29): the double click reset of the dividers
+- Split: restore the double click reset of the dividers
+
 ## 0.4.0 — version 4 (2026-12-29): contents panel polish, the copy button and releases
 - Added: the running version on the start screen (a badge beside the name) and in the shortcuts window (F1). Each host
   reports its own truth: the desktop app takes it from `tauri.conf.json`, the browser stage from `package.json`.
