@@ -85,8 +85,11 @@ export function createSplit(deps: SplitDeps): void {
     delete handle.dataset.dragging;
   };
   handle.addEventListener("pointerup", finish);
-  handle.addEventListener("pointercancel", finish);
-  handle.addEventListener("dblclick", () => deps.set(deps.resetValue, true));
+  // A cancelled drag delivers no usable position (clientX is often 0): stop without moving the panes.
+  handle.addEventListener("pointercancel", () => {
+    dragging = undefined;
+    delete handle.dataset.dragging;
+  });
   handle.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") deps.set(deps.get() - deps.keyStep, true);
     else if (event.key === "ArrowRight") deps.set(deps.get() + deps.keyStep, true);
