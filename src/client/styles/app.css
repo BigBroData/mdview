@@ -1206,6 +1206,40 @@ mark.search-hit--current {
 
 /* ---------- editor (edit mode, Ctrl+E) ---------- */
 
+/*
+ * While editing, the editor takes the left edge and the contents panel crosses over to the
+ * right of the text it describes; the reading column stays between them. Plain CSS order:
+ * the DOM, and with it the tab order, stay as they are (deliberate, see docs/decisions.md).
+ */
+:root[data-mode="edit"] .editor {
+  order: 0;
+}
+:root[data-mode="edit"] .editor__split {
+  order: 1;
+}
+:root[data-mode="edit"] .scroller {
+  order: 2;
+}
+:root[data-mode="edit"] .toc {
+  order: 3;
+  /* The panel now sits on the right: its divider line moves with it, and its
+     inner padding and entry accents are mirrored to face the text. */
+  border-right: none;
+  border-left: 1px solid var(--rule);
+  padding: 1.25rem 0.75rem 2rem 0.5rem;
+}
+:root[data-mode="edit"] .toc__item {
+  border-left-color: transparent;
+  border-right: 2px solid transparent;
+  border-radius: 0.3rem 0 0 0.3rem;
+}
+:root[data-mode="edit"] .toc__item--current {
+  border-right-color: var(--accent);
+}
+:root[data-mode="edit"] .outline {
+  order: 4;
+}
+
 /* The editor stands left of the preview; they share the width as --split says (the editor's share). */
 .editor {
   flex: var(--split, 0.5) 1 0;

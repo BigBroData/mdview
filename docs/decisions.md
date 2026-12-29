@@ -572,3 +572,18 @@ where the Bun server answers from `package.json`. No third copy of the number wa
 injection into the bundle), and a release script keeps the two files in sync (planned for this release, after ntfy's
 practice of one build command). A host that cannot answer yields an empty string and the UI simply omits the badge — the
 version is a label, not a dependency.
+
+## Panel order in edit mode (version 4)
+
+With the contents panel (Ctrl+Shift+O) and the editor (Ctrl+E) open at once, the editor used to stand in the middle and
+cut the panel off from the text it describes, because the panel order was the static DOM order of `index.html`
+(`#toc → #editor → #editor-split → #scroller → #outline`) and nothing reordered it. The rule now is: **the editor always
+keeps the left edge, the contents panel always stands next to the text it describes** — in edit mode that is to the right
+of the reading column. Implemented as plain CSS `order` on the flex children under `:root[data-mode="edit"]`; the
+alternatives were rejected because each mutates state the page would then have to keep honest: re-parenting DOM nodes
+(`insertBefore`) changes the tree on every toggle, and a second grid/flex wrapper adds a layer for one special case.
+`order` changes the visual order but not the tab order (DOM order) — a deliberate, accepted trade-off: the panel's links
+remain reachable, just later in the tab cycle than their position suggests. The panel's divider line switches sides with
+it (`border-left` instead of `border-right`). Cases checked by hand: reading (unchanged), editing with preview (editor,
+divider, text, panel, strip), editing without preview (panel right behind the editor), narrow windows and print (the
+panel is hidden there anyway).
