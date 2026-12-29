@@ -1136,9 +1136,8 @@ mark.search-hit--current {
   border-radius: 0 0.3rem 0.3rem 0;
   color: var(--fg-muted);
   text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Entries wrap; `anywhere` also breaks one long word (a long link in a heading). */
+  overflow-wrap: anywhere;
 }
 
 .toc__item:hover {
