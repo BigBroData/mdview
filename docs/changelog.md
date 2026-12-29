@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 — (unreleased)
+## 0.4.0 — version 4 (2026-12-29): contents panel polish, the copy button and releases
 - Added: the running version on the start screen (a badge beside the name) and in the shortcuts window (F1). Each host
   reports its own truth: the desktop app takes it from `tauri.conf.json`, the browser stage from `package.json`.
 - Fixed: with the contents panel (Ctrl+Shift+O) and the editor (Ctrl+E) open together, the editor no longer stands in the

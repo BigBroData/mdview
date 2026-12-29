@@ -2,7 +2,7 @@
 
 A small, fast **Markdown viewer and editor** for Linux. Double-click a `.md` file and read it; press `Ctrl+E` and edit it
 with a live preview beside the text. It is a desktop app (Tauri 2, a `.deb` package for Debian and Ubuntu) and also a
-local Bun server that shows a file in your browser. Current version: **0.3.0**.
+local Bun server that shows a file in your browser. Current version: **0.4.0**.
 
 ![The editor with a live preview: Markdown source on the left, coloured code in both panes](docs/images/edit.png)
 
@@ -68,10 +68,10 @@ This covers Debian, Ubuntu, Linux Mint, Pop!_OS, elementary OS and the other dis
 `libwebkit2gtk-4.1-0` and `libgtk-3-0`, which come with Ubuntu 22.04 or newer and Debian 12 or newer and are installed
 automatically.
 
-Download `mdview_0.3.0_amd64.deb` from the Releases page, then:
+Download `mdview_0.4.0_amd64.deb` from the Releases page, then:
 
 ```bash
-sudo apt install ./mdview_0.3.0_amd64.deb
+sudo apt install ./mdview_0.4.0_amd64.deb
 ```
 
 ```bash
