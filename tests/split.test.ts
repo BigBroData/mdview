@@ -7,7 +7,7 @@ import {
   TOC_MAX,
   TOC_MIN,
 } from "../src/client/settings.ts";
-import { shareAt, widthAt } from "../src/client/split.ts";
+import { createSplit, type SplitDeps, shareAt, widthAt } from "../src/client/split.ts";
 
 describe("shareAt", () => {
   test("is the pointer's place across the editing area", () => {
@@ -54,5 +54,58 @@ describe("widthAt", () => {
   test("a nonsense drag falls back to the default width", () => {
     expect(widthAt(Number.NaN, reading)).toBe(TOC_DEFAULT);
     expect(widthAt(Number.POSITIVE_INFINITY, reading)).toBe(TOC_DEFAULT);
+  });
+});
+
+describe("createSplit", () => {
+  /** Wires createSplit against plain elements and records every applied value. */
+  function wired(resetValue = 100) {
+    const handle = document.createElement("div");
+    const applied: number[] = [];
+    const deps: SplitDeps = {
+      handle,
+      first: document.createElement("div"),
+      last: document.createElement("div"),
+      measure: (x) => x / 2,
+      keyStep: 10,
+      resetValue,
+      get: () => applied.at(-1) ?? 50,
+      set: (value) => applied.push(value),
+    };
+    createSplit(deps);
+    return { handle, applied };
+  }
+
+  test("a double click resets the value", async () => {
+    const { JSDOM } = await import("jsdom");
+    const dom = new JSDOM("");
+    const previous = globalThis.document;
+    globalThis.document = dom.window.document;
+    try {
+      const { handle, applied } = wired();
+      handle.dispatchEvent(new dom.window.MouseEvent("dblclick"));
+      expect(applied).toEqual([100]);
+    } finally {
+      globalThis.document = previous;
+    }
+  });
+
+  test("the arrows step and Home resets, other keys are ignored", async () => {
+    const { JSDOM } = await import("jsdom");
+    const dom = new JSDOM("");
+    const previous = globalThis.document;
+    globalThis.document = dom.window.document;
+    try {
+      const { handle, applied } = wired();
+      const press = (key: string) =>
+        handle.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key, cancelable: true }));
+      press("ArrowRight");
+      press("ArrowLeft");
+      press("Home");
+      press("A");
+      expect(applied).toEqual([60, 50, 100]);
+    } finally {
+      globalThis.document = previous;
+    }
   });
 });

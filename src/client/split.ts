@@ -90,6 +90,7 @@ export function createSplit(deps: SplitDeps): void {
     dragging = undefined;
     delete handle.dataset.dragging;
   });
+  handle.addEventListener("dblclick", () => deps.set(deps.resetValue, true));
   handle.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") deps.set(deps.get() - deps.keyStep, true);
     else if (event.key === "ArrowRight") deps.set(deps.get() + deps.keyStep, true);
