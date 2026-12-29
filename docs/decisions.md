@@ -587,3 +587,19 @@ remain reachable, just later in the tab cycle than their position suggests. The 
 it (`border-left` instead of `border-right`). Cases checked by hand: reading (unchanged), editing with preview (editor,
 divider, text, panel, strip), editing without preview (panel right behind the editor), narrow windows and print (the
 panel is hidden there anyway).
+
+## The contents panel's width (version 4)
+
+The panel used to be a fixed 16rem column (an explicit "deferred" note from version 2), and its entries were cut off with
+an ellipsis plus a hover tooltip repeating the entry. Both are gone: entries wrap (`overflow-wrap: anywhere`, so one long
+word also breaks), and the panel gained its own divider — same look, same mechanics and same keyboard behaviour
+(drag, `←` `→`, Home, double-click reset) as the editor/preview divider. The two dividers share one module: `createSplit`
+was generalized from "the editor share" to "a divider between two panes" — the pointer math is injected as a pure
+`measure` function (`shareAt` for the editor, `widthAt` for the panel), as are the key step and the reset value. The
+width lives in settings as `tocWidth` (CSS pixels, 192…480, default 256) and reaches CSS as `--toc-width`; the divider is
+hidden whenever the panel is (`[hidden]` sibling selector, the narrow-window media query, print).
+
+Two accepted limits, both reversible with a double click. **Arrow direction**: `→` increases the value (the ARIA
+separator convention), so in edit mode — where the panel stands right of the divider — the frame visibly moves left,
+mirrored against reading mode. **Absolute bounds**: 192…480 px ignore the window size, so on a narrow (641–800 px)
+window the keyboard can still squeeze the reading column; the pointer cannot — it stops at the window edge.

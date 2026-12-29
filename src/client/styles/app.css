@@ -1112,11 +1112,11 @@ mark.search-hit--current {
 
 /* ---------- contents panel ---------- */
 
-/* Optional (Ctrl+Shift+O); left of the text, never over it. */
+/* Optional (Ctrl+Shift+O); left of the text, never over it. Width follows --toc-width. */
 .toc {
   position: relative;
-  flex: 0 0 16rem;
-  width: 16rem;
+  flex: 0 0 var(--toc-width, 16rem);
+  width: var(--toc-width, 16rem);
   overflow-y: auto;
   scrollbar-width: thin;
   padding: 1.25rem 0.5rem 2rem 0.75rem;
@@ -1171,7 +1171,8 @@ mark.search-hit--current {
 
 /* Too narrow for a column beside the text. */
 @media (max-width: 640px) {
-  .toc {
+  .toc,
+  .toc__split {
     display: none;
   }
 }
@@ -1219,10 +1220,13 @@ mark.search-hit--current {
 :root[data-mode="edit"] .scroller {
   order: 2;
 }
-:root[data-mode="edit"] .toc {
+:root[data-mode="edit"] .toc__split {
   order: 3;
+}
+:root[data-mode="edit"] .toc {
+  order: 4;
   /* The panel now sits on the right: its divider line moves with it, and its
-     inner padding and entry accents are mirrored to face the text. */
+     inner padding and entry accents are mirrored for the right side. */
   border-right: none;
   border-left: 1px solid var(--rule);
   padding: 1.25rem 0.75rem 2rem 0.5rem;
@@ -1236,7 +1240,46 @@ mark.search-hit--current {
   border-right-color: var(--accent);
 }
 :root[data-mode="edit"] .outline {
-  order: 4;
+  order: 5;
+}
+
+/* The bar between panes: a wide grab area that takes no room, a thin line that shows on hover. */
+.toc__split,
+.editor__split {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 0.5rem;
+  margin: 0 -0.25rem;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.toc__split::after,
+.editor__split::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.toc__split:hover::after,
+.toc__split:focus-visible::after,
+.toc__split[data-dragging]::after,
+.editor__split:hover::after,
+.editor__split:focus-visible::after,
+.editor__split[data-dragging]::after {
+  background: var(--accent);
+}
+
+/* The contents divider is part of the panel: wherever it goes, the divider goes. */
+.toc[hidden] + .toc__split {
+  display: none;
 }
 
 /* The editor stands left of the preview; they share the width as --split says (the editor's share). */
@@ -1254,35 +1297,6 @@ mark.search-hit--current {
 
 :root[data-mode="edit"] .scroller {
   flex: calc(1 - var(--split, 0.5)) 1 0;
-}
-
-/* The bar between them: a wide grab area that takes no room, a thin line that shows on hover. */
-.editor__split {
-  position: relative;
-  z-index: 5;
-  flex: 0 0 0.5rem;
-  margin: 0 -0.25rem;
-  cursor: col-resize;
-  touch-action: none;
-  outline: none;
-}
-
-.editor__split::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  transform: translateX(-50%);
-  background: transparent;
-  transition: background 0.15s;
-}
-
-.editor__split:hover::after,
-.editor__split:focus-visible::after,
-.editor__split[data-dragging]::after {
-  background: var(--accent);
 }
 
 /* Editor alone: the preview steps aside and the editor takes the whole width. */
@@ -1538,6 +1552,7 @@ mark.search-hit--current {
   }
   .tabs,
   .toc,
+  .toc__split,
   .editor,
   .editor__split,
   .modal {

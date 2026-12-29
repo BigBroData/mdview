@@ -6,6 +6,8 @@
 - Fixed: with the contents panel (Ctrl+Shift+O) and the editor (Ctrl+E) open together, the editor no longer stands in the
   middle; the editor keeps the left edge and the contents panel moves next to the text it describes (to the right of it).
 - Changed: contents panel entries wrap instead of being cut off with an ellipsis; the "cut off" tooltip is gone with them.
+- Added: the contents panel's width can be dragged by its own divider (double click resets it, `←` `→` move it by 16 px),
+  remembered between runs like the editor/preview divider it shares its mechanics with.
 
 ## 0.3.0 — version 3 (2026-11-03): editor polish, HTML and diagrams
 - Added: new file (Ctrl+N), "Save as" (Ctrl+Shift+S), saving a copy of a file while reading, a draggable divider between the editor and

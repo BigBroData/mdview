@@ -12,6 +12,8 @@
     <div id="tabs" class="tabs" role="tablist" aria-label="Open documents" hidden></div>
     <div class="reader">
       <nav id="toc" class="toc" aria-label="Contents" hidden></nav>
+      <!-- biome-ignore lint/a11y/useSemanticElements: the window-splitter pattern is a focusable separator with a value -->
+      <div id="toc-split" class="toc__split" role="separator" aria-orientation="vertical" aria-label="Width of the contents panel" aria-valuemin="192" aria-valuemax="480" aria-valuenow="256" tabindex="0" title="Drag to resize, double-click to reset"></div>
       <section id="editor" class="editor" aria-label="Editor" hidden>
         <div class="editor__bar">
           <span id="editor-state" class="editor__state"></span>

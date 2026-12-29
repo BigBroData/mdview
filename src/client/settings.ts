@@ -19,6 +19,8 @@ export interface Settings {
   theme: string;
   /** Whether the contents panel at the left edge is shown. */
   toc: boolean;
+  /** Width of the contents panel in CSS pixels; its divider changes it. */
+  tocWidth: number;
   /** Share of the editing area taken by the editor; the preview gets the rest. */
   split: number;
   /** Whether the preview stands beside the editor; off means the editor alone. */
@@ -29,11 +31,16 @@ export const SPLIT_MIN = 0.25;
 export const SPLIT_MAX = 0.75;
 export const SPLIT_DEFAULT = 0.5;
 
+export const TOC_MIN = 192;
+export const TOC_MAX = 480;
+export const TOC_DEFAULT = 256;
+
 export const DEFAULT_SETTINGS: Settings = {
   width: "column",
   zoom: ZOOM_DEFAULT,
   theme: "",
   toc: false,
+  tocWidth: TOC_DEFAULT,
   split: SPLIT_DEFAULT,
   preview: true,
 };
@@ -41,6 +48,11 @@ export const DEFAULT_SETTINGS: Settings = {
 export function clampSplit(value: number): number {
   if (!Number.isFinite(value)) return SPLIT_DEFAULT;
   return Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, value));
+}
+
+export function clampTocWidth(value: number): number {
+  if (!Number.isFinite(value)) return TOC_DEFAULT;
+  return Math.min(TOC_MAX, Math.max(TOC_MIN, Math.round(value)));
 }
 
 export function nextWidth(current: Width): Width {
@@ -81,6 +93,10 @@ export function loadSettings(store: KeyValueStore | null): Settings {
           ? candidate.theme
           : DEFAULT_SETTINGS.theme,
       toc: typeof candidate.toc === "boolean" ? candidate.toc : DEFAULT_SETTINGS.toc,
+      tocWidth:
+        typeof candidate.tocWidth === "number"
+          ? clampTocWidth(candidate.tocWidth)
+          : DEFAULT_SETTINGS.tocWidth,
       split:
         typeof candidate.split === "number" ? clampSplit(candidate.split) : DEFAULT_SETTINGS.split,
       preview:

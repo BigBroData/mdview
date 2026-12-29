@@ -16,15 +16,21 @@ import type { Document, Platform } from "./platform/types.ts";
 import { createSearch } from "./search.ts";
 import {
   browserStore,
+  clampSplit,
+  clampTocWidth,
   clampZoom,
   loadSettings,
   nextWidth,
   type Settings,
+  SPLIT_DEFAULT,
   saveSettings,
+  TOC_DEFAULT,
+  TOC_MAX,
+  TOC_MIN,
   ZOOM_DEFAULT,
   ZOOM_STEP,
 } from "./settings.ts";
-import { createSplit } from "./split.ts";
+import { createSplit, SPLIT_KEY_STEP, shareAt, TOC_KEY_STEP, widthAt } from "./split.ts";
 import { type Capabilities, createStartScreen } from "./start-screen.ts";
 import { createTabBar } from "./tabbar.ts";
 import { createTabs, type Tab } from "./tabs.ts";
@@ -524,15 +530,21 @@ const WIDTH_LABEL = { column: "Width: column", wide: "Width: wide", full: "Width
 
 const previewButton = mustFind("editor-preview");
 const splitHandle = mustFind("editor-split");
+const tocSplitHandle = mustFind("toc-split");
+// The separator's announced bounds come from the settings, not from a second copy in the HTML.
+tocSplitHandle.setAttribute("aria-valuemin", String(TOC_MIN));
+tocSplitHandle.setAttribute("aria-valuemax", String(TOC_MAX));
 
 /** The editing area: how it is shared, and whether the preview is there at all. */
 function applyLayout(): void {
   const root = document.documentElement;
   root.style.setProperty("--split", String(settings.split));
+  root.style.setProperty("--toc-width", `${settings.tocWidth}px`);
   if (settings.preview) delete root.dataset.preview;
   else root.dataset.preview = "off";
   previewButton.setAttribute("aria-pressed", String(settings.preview));
   splitHandle.setAttribute("aria-valuenow", String(Math.round(settings.split * 100)));
+  tocSplitHandle.setAttribute("aria-valuenow", String(settings.tocWidth));
 }
 
 function applySettings(): void {
@@ -560,16 +572,33 @@ function togglePreview(): void {
 
 createSplit({
   handle: splitHandle,
-  editor: mustFind("editor"),
-  scroller,
+  first: mustFind("editor"),
+  last: scroller,
+  measure: (x, origin) => shareAt(x, origin.left, origin.right),
+  keyStep: SPLIT_KEY_STEP,
+  resetValue: SPLIT_DEFAULT,
   get: () => settings.split,
   set(share, final) {
-    settings = { ...settings, split: share };
+    settings = { ...settings, split: clampSplit(share) };
     applyLayout();
     if (final) {
       saveSettings(store, settings);
       editing.previewToggled(); // the preview moved: line it up with the editor again
     }
+  },
+});
+createSplit({
+  handle: tocSplitHandle,
+  first: mustFind("toc"),
+  last: scroller,
+  measure: widthAt,
+  keyStep: TOC_KEY_STEP,
+  resetValue: TOC_DEFAULT,
+  get: () => settings.tocWidth,
+  set(width, final) {
+    settings = { ...settings, tocWidth: clampTocWidth(width) };
+    applyLayout();
+    if (final) saveSettings(store, settings);
   },
 });
 previewButton.addEventListener("click", () => togglePreview());

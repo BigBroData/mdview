@@ -32,7 +32,8 @@ The screenshots show the demo document, [docs/demo.md](docs/demo.md): open it wi
   window, `https://` and `mailto:` go to your default browser. `Alt+←` / `Alt+→` (or the mouse side buttons) go back and
   forward and return to the same place.
 - Live reload: save the file in any editor and the page updates in place, keeping the scroll position.
-- Search (`Ctrl+F`), a contents panel (`Ctrl+Shift+O`) and a heading ribbon at the right edge for long documents.
+- Search (`Ctrl+F`), a contents panel (`Ctrl+Shift+O`) and a heading ribbon at the right edge for long documents. The
+  panel's width is draggable by its divider (double click resets it, `←` `→` on it move it), and long headings wrap.
 - Light and dark themes follow the system. Extra themes are plain CSS files (see [Themes](#themes)).
 - Column width (`Ctrl+Shift+W`) and text size (`Ctrl`+`+` / `-` / `0`), remembered between runs. The window remembers its size too.
 

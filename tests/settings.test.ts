@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   clampSplit,
+  clampTocWidth,
   clampZoom,
   DEFAULT_SETTINGS,
   type KeyValueStore,
@@ -9,6 +10,8 @@ import {
   SPLIT_MAX,
   SPLIT_MIN,
   saveSettings,
+  TOC_MAX,
+  TOC_MIN,
   ZOOM_MAX,
   ZOOM_MIN,
 } from "../src/client/settings.ts";
@@ -52,6 +55,7 @@ describe("settings persistence", () => {
       zoom: 20,
       theme: "sepia",
       toc: true,
+      tocWidth: 300,
       split: 0.4,
       preview: false,
     } as const;
@@ -88,6 +92,17 @@ describe("settings persistence", () => {
     expect(load({ preview: "no" }).preview).toBe(true);
     expect(load({ preview: false }).preview).toBe(false);
     expect(clampSplit(Number.NaN)).toBe(DEFAULT_SETTINGS.split);
+  });
+
+  test("the contents panel width is kept inside its bounds", () => {
+    const load = (value: unknown) =>
+      loadSettings(fakeStore({ "mdview.settings": JSON.stringify(value) }));
+    expect(load({ tocWidth: 50 }).tocWidth).toBe(TOC_MIN);
+    expect(load({ tocWidth: 10_000 }).tocWidth).toBe(TOC_MAX);
+    expect(load({ tocWidth: "wide" }).tocWidth).toBe(DEFAULT_SETTINGS.tocWidth);
+    expect(load({ tocWidth: 300.4 }).tocWidth).toBe(300);
+    expect(load({ tocWidth: Number.NaN }).tocWidth).toBe(DEFAULT_SETTINGS.tocWidth);
+    expect(clampTocWidth(Number.NaN)).toBe(DEFAULT_SETTINGS.tocWidth);
   });
 
   test("a throwing store does not break the app", () => {
