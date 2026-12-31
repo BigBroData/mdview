@@ -1,8 +1,11 @@
 # mdview
 
 A small, fast **Markdown viewer and editor** for Linux. Double-click a `.md` file and read it; press `Ctrl+E` and edit it
-with a live preview beside the text. It is a desktop app (Tauri 2, a `.deb` package for Debian and Ubuntu) and also a
-local Bun server that shows a file in your browser. Current version: **0.4.1**.
+with a live preview beside the text.
+
+mdview ships as a standalone desktop app (Tauri 2, a `.deb` package for Debian and Ubuntu). It works fully offline: no
+background servers, no open ports, no accounts — files are read, watched and saved locally. If you prefer your browser,
+an optional CLI mode shows a read-only preview through a temporary local server. Current version: **0.4.1**.
 
 ![The editor with a live preview: Markdown source on the left, coloured code in both panes](docs/images/edit.png)
 
@@ -24,8 +27,8 @@ The screenshots show the demo document, [docs/demo.md](docs/demo.md): open it wi
   sources): it shows on hover, copies the exact text and confirms with a short "Copied".
 - **Mermaid diagrams** (` ```mermaid `), drawn in the colours of the current theme. The library loads only in a document
   that has a diagram; a mistake in a diagram leaves the code and the reason instead of breaking the page.
-- **Raw HTML** (`<kbd>`, `<details>`, `<img width=…>`, tables) is cleaned by DOMPurify with extra restrictions: no `<style>`,
-  `<link>`, forms, frames or media, and `position`, `z-index` and URLs are removed from `style`. Scripts never run.
+- **Raw HTML** (`<kbd>`, `<details>`, `<img width=…>`, tables) is sanitized — no scripts, forms, frames or external
+  styles can come through, no matter what the document tries.
 - Images next to the document (relative paths, only from the document's folder) and `https://` images.
 - `.mdx` files: Markdown as usual, `import`/`export` lines as a muted code block, JSX tags as quiet chips (components are
   not executed). A YAML front matter block is shown as a muted block.
@@ -119,7 +122,7 @@ sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl appmenu
 sudo zypper in webkit2gtk3-devel libopenssl-devel curl wget file libappindicator3-1 librsvg-devel && sudo zypper in -t pattern devel_basis
 ```
 
-These lists come from the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#linux). The author builds and tests on
+These lists come from the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#linux). mdview is built and tested on
 Pop!_OS 22.04 (X11); the other lists were not tried here. If a package name has changed in your release, the Tauri page is
 the place to look.
 
@@ -161,16 +164,18 @@ mdview now appears in the application menu and in **Open with** for Markdown fil
 type `mdview` in a terminal.) To build your own `.deb` instead, run `bun run desktop:build`; it appears in
 `src-tauri/target/release/bundle/deb/`.
 
-### In a browser, without Rust
+### Optional: a read-only preview in the browser (no Rust)
 
-The Bun server shows a file in your browser (reading only: editing needs the desktop window). It needs only Bun:
+Sometimes you want a quick look without compiling the desktop app — on another machine, over SSH, or while working on
+mdview itself. A small Bun server shows the file in your regular browser (reading only: editing needs the desktop window):
 
 ```bash
 bun install
 bun run start -- path/to/file.md --open
 ```
 
-The terminal prints an address such as `http://127.0.0.1:3737/`; `--open` opens it for you. Stop with `Ctrl+C`.
+The command starts a temporary local server, prints an address such as `http://127.0.0.1:3737/` and opens it in your
+default browser. `Ctrl+C` in the terminal shuts the server down completely — nothing stays running.
 
 | Option     | Meaning                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------------- |
@@ -178,7 +183,8 @@ The terminal prints an address such as `http://127.0.0.1:3737/`; `--open` opens 
 | `--open`   | open the page in the default browser (`xdg-open`)                                             |
 | `--dev`    | rebuild the page code on every request (for working on mdview itself; styles refresh on reload) |
 
-The server listens on `127.0.0.1` only, so it cannot be reached from outside the machine.
+The server listens on `127.0.0.1` only, so it is never reachable from other machines, and it exists only while the
+command runs.
 
 ## Keyboard shortcuts
 
@@ -212,14 +218,19 @@ can add your own as `~/.config/mdview/themes/<name>.css`. The format and the ful
 
 ## Network access
 
-Only `https://` images that the document itself refers to (the desktop window loads them the way GitHub does). KaTeX fonts and
-all scripts are bundled; `http://` images are not loaded.
+- **The desktop app runs offline.** No open ports and no background server: reading, watching for changes and saving are
+  done by the Rust shell directly, over Tauri's local IPC.
+- **A server exists only in the browser preview** — and only while you run `bun run start` yourself. It binds to
+  `127.0.0.1` (loopback) and dies with `Ctrl+C`.
+- **The only outside requests in the desktop window are `https://` images** that the document itself refers to, loaded
+  the way GitHub does. `http://` images are not loaded there (the window's content security policy blocks them),
+  KaTeX fonts and all scripts are bundled, and mdview makes no requests of its own — no telemetry, nothing.
 
 ## Troubleshooting
 
 - `mdview: file not found`: the path is wrong; it is taken from the current folder.
-- `mdview: port 3737 is busy` (browser mode): another instance runs; use `--port 0`.
-- The page says "Connection to viewer lost" (browser mode): the server stopped; start it again and reload the page.
+- `mdview: port 3737 is busy` (browser preview): another instance runs; use `--port 0`.
+- The page says "Connection to viewer lost" (browser preview): the server stopped; start it again and reload the page.
 - An image is missing: it lies outside the document's folder (for example `../img.png`); mdview refuses such paths on purpose.
 - The build stops with `cargo metadata … No such file or directory`: Rust is not on your `PATH`; open a new terminal or run `source ~/.cargo/env`.
 - The build cannot find `webkit2gtk-4.1`: install the system libraries from step 2 above. The older 4.0 series is not enough.
@@ -254,12 +265,12 @@ printf '#!/bin/sh\ncd "$(git rev-parse --show-toplevel)" || exit 1\nexec bun run
 ```
 
 A release is one command, after ntfy's practice but strictly local: it re-runs the checks, bumps the version everywhere
-it lives (`package.json`, `tauri.conf.json`, `Cargo.toml`, the README), turns the hand-written "(unreleased)" changelog
+it lives (`package.json`, `tauri.conf.json`, `Cargo.toml`, this README), turns the hand-written "(unreleased)" changelog
 section into the release one (or generates it from the commit subjects), builds the `.deb`, writes its SHA-256 next to
 it and sets the `vX.Y.Z` tag — nothing is pushed:
 
 ```bash
-bun run scripts/release.ts 0.4.0 --theme "…"   # --dry-run rehearses without writing or building the package
+bun run scripts/release.ts X.Y.Z --theme "…"   # --dry-run rehearses without writing or building the package
 ```
 
 ## License
@@ -298,10 +309,11 @@ shell's tests.
 5. **Safety is not loosened.** Raw HTML goes through `src/render/sanitize.ts`, the window's content security policy
    (`src-tauri/tauri.conf.json`) is not widened without a strong reason, and writing to disk goes only through the checks in
    `save.rs`.
-6. **Biome sets the style** (`bun x biome check --write src tests`); do not argue with the formatting.
+6. **Biome owns the style** (`bun x biome check --write src tests`). Run it before committing; the formatter's output is the
+   style, and it is not discussed by hand.
 7. **Documentation is in English** (README, `docs/`, code comments and commit messages).
 
-**How to propose a change.** Open an issue or a pull request in the project's repository, or write to the author, BigBroData:
+**How to propose a change.** Open an issue or a pull request in the project's repository, or write to BigBroData:
 **sheyhali34@gmail.com**. Describe the problem or the idea, attach the output of `bun run check` if you can, and, if the change is
 ready, the patch itself (`git format-patch`) or a link to a branch. By sending a change you agree that it is distributed under the
 same MIT licence.
