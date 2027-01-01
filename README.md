@@ -5,7 +5,7 @@ with a live preview beside the text.
 
 mdview ships as a standalone desktop app (Tauri 2, a `.deb` package for Debian and Ubuntu). It works fully offline: no
 background servers, no open ports, no accounts — files are read, watched and saved locally. If you prefer your browser,
-an optional CLI mode shows a read-only preview through a temporary local server. Current version: **0.4.1**.
+an optional CLI mode shows a read-only preview through a temporary local server. Current version: **0.4.2**.
 
 ![The editor with a live preview: Markdown source on the left, coloured code in both panes](docs/images/edit.png)
 
@@ -71,10 +71,10 @@ This covers Debian, Ubuntu, Linux Mint, Pop!_OS, elementary OS and the other dis
 `libwebkit2gtk-4.1-0` and `libgtk-3-0`, which come with Ubuntu 22.04 or newer and Debian 12 or newer and are installed
 automatically.
 
-Download `mdview_0.4.1_amd64.deb` from the Releases page, then:
+Download `mdview_0.4.2_amd64.deb` from the Releases page, then:
 
 ```bash
-sudo apt install ./mdview_0.4.1_amd64.deb
+sudo apt install ./mdview_0.4.2_amd64.deb
 ```
 
 ```bash

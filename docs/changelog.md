@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2 — version 6 (2027-01-01): the Flatpak and AUR packages
+- Packaging: flatpak review findings
+- Packaging: AppStream developer element in the metainfo
+- Packaging: the Flatpak icon is the 512 px png
+- Packaging: Flathub manifest and metadata for io.github.BigBroData.mdview
+- Packaging: AUR mdview-bin builds from the released deb
+- Build: port the client bundler from Bun to esbuild
+
 ## 0.4.1 — version 5 (2026-12-29): the double click reset of the dividers
 - Split: restore the double click reset of the dividers
 
