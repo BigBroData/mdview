@@ -46,7 +46,7 @@ modules:
       - install -Dm755 src-tauri/target/release/mdview /app/bin/mdview
       - install -Dm644 flatpak/io.github.BigBroData.mdview.desktop /app/share/applications/io.github.BigBroData.mdview.desktop
       - install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/io.github.BigBroData.mdview.png
-      - install -Dm644 src-tauri/icons/mdview.svg /app/share/icons/hicolor/scalable/apps/io.github.BigBroData.mdview.svg
+      - install -Dm644 src-tauri/icons/icon.png /app/share/icons/hicolor/512x512/apps/io.github.BigBroData.mdview.png
       - install -Dm644 src-tauri/mime/mdview.xml /app/share/mime/packages/mdview.xml
       - install -Dm644 flatpak/mdview.metainfo.xml /app/share/metainfo/io.github.BigBroData.mdview.metainfo.xml
       - install -Dm644 LICENSE /app/share/licenses/io.github.BigBroData.mdview/LICENSE
