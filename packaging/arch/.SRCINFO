@@ -1,5 +1,5 @@
-pkgbase = mdview-bin
-	pkgname = mdview-bin
+pkgbase = mdview-tauri
+	pkgname = mdview-tauri
 	pkgver = 0.4.2
 	pkgrel = 1
 	pkgdesc = Lightweight, offline-first Markdown viewer and editor (prebuilt)
@@ -12,6 +12,7 @@ pkgbase = mdview-bin
 	depends = hicolor-icon-theme
 	provides = mdview=0.4.2
 	conflicts = mdview
+	conflicts = mdview-bin
 	options = !strip
 	source_x86_64 = mdview_0.4.2_amd64.deb::https://github.com/BigBroData/mdview/releases/download/v0.4.2/mdview_0.4.2_amd64.deb
 	sha256sums_x86_64 = 4b5aea5d1318334fb411f94e02ce43ec0ef311aee1bd6545b7844c69c76d37f1

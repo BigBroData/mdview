@@ -2,7 +2,7 @@
 # Prebuilt package: installs the .deb from the GitHub release byte for byte.
 # To update a release: bump pkgver, refresh the source URL and the sha256, then run
 # `updpkgsums` (or edit sha256sums_x86_64) and regenerate .SRCINFO with `makepkg --printsrcinfo`.
-pkgname=mdview-bin
+pkgname=mdview-tauri
 pkgver=0.4.2
 pkgrel=1
 pkgdesc="Lightweight, offline-first Markdown viewer and editor (prebuilt)"
@@ -15,8 +15,10 @@ depends=(
   shared-mime-info
   hicolor-icon-theme
 )
+# `mdview` and `mdview-bin` are two unrelated AUR packages that install a binary
+# with the same name; ours cannot sit beside either of them.
 provides=("mdview=$pkgver")
-conflicts=(mdview)
+conflicts=(mdview mdview-bin)
 # The binary ships stripped already; makepkg must not touch it (this is a -bin package).
 options=("!strip")
 source_x86_64=("mdview_${pkgver}_amd64.deb::https://github.com/BigBroData/mdview/releases/download/v${pkgver}/mdview_${pkgver}_amd64.deb")
@@ -31,5 +33,5 @@ package() {
   bsdtar -xf data.tar.* -C "$pkgdir"
   # The licence travels inside the deb as /usr/share/doc/mdview/copyright; Arch expects it
   # under /usr/share/licenses/<pkgname>. Move it, so it is not in the package twice.
-  mv "$pkgdir/usr/share/doc/mdview/copyright" "$pkgdir/usr/share/licenses/mdview-bin/copyright"
+  mv "$pkgdir/usr/share/doc/mdview/copyright" "$pkgdir/usr/share/licenses/mdview-tauri/copyright"
 }
