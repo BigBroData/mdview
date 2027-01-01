@@ -1,5 +1,14 @@
 # mdview
 
+[![Release](https://img.shields.io/github/v/release/BigBroData/mdview)](https://github.com/BigBroData/mdview/releases)
+[![Release builds](https://github.com/BigBroData/mdview/actions/workflows/release.yml/badge.svg)](https://github.com/BigBroData/mdview/actions/workflows/release.yml)
+[![License](https://img.shields.io/github/license/BigBroData/mdview)](LICENSE)
+![Platforms](https://img.shields.io/badge/platform-Linux%20%C2%B7%20Windows%20%C2%B7%20macOS-2ea44f)
+<!-- Enable the badge after the package is published:
+[![AUR version](https://img.shields.io/aur/version/mdview-tauri)](https://aur.archlinux.org/packages/mdview-tauri)
+[![Flathub](https://img.shields.io/flathub/downloads/io.github.BigBroData.mdview)](https://flathub.org/apps/io.github.BigBroData.mdview)
+-->
+
 A small, fast **Markdown viewer and editor** for Linux. Double-click a `.md` file and read it; press `Ctrl+E` and edit it
 with a live preview beside the text.
 
@@ -99,6 +108,15 @@ chmod +x mdview_*.AppImage && ./mdview_*.AppImage
 An AppImage needs FUSE to run; most desktop distributions ship it, on a minimal one install `libfuse2` (Ubuntu 24.04+ and
 newer Debian: `libfuse2t64`). An `.rpm` for Fedora and
 openSUSE is attached to the releases too; it is built here but has not been tried on those systems.
+
+### Windows and macOS: installers built by CI
+
+From the [Releases page](https://github.com/BigBroData/mdview/releases) download `mdview_*_x64-setup.exe`
+(Windows, NSIS installer) or `mdview_*_aarch64.dmg` (Apple-silicon Mac). Both are built automatically from
+every `v*` tag by the [release workflow](https://github.com/BigBroData/mdview/actions/workflows/release.yml)
+and carry a `.sha256` next to them on the release. They are not code-signed: SmartScreen (Windows) and
+Gatekeeper (macOS) ask for a confirmation once — that is expected. These two platforms are built only in CI and
+have had far less real-world use than Linux; what breaks there, please report.
 
 ### Any Linux: build from source
 
@@ -260,10 +278,11 @@ src/client/   the page: styles and browser code; platform/ is the "browser or Ta
 src-tauri/    the Tauri 2 shell (Rust), package config, .desktop template
 tests/        bun test; tests/fixtures holds sample documents
 scripts/      release.ts: one local release command (version, changelog, .deb, tag)
+.github/      release workflow: the same bundles, built per OS in CI on every tag
 flatpak/      the Flathub manifest and metadata (io.github.BigBroData.mdview)
-packaging/    packaging/arch: the AUR mdview-bin PKGBUILD
+packaging/    packaging/arch: the AUR mdview-tauri PKGBUILD
 docs/         decisions.md (why it is like this), backlog.md (what is postponed),
-              flatpak.md, aur.md, changelog.md, themes.md, demo.md, images/
+              flatpak.md, aur.md, ci.md, changelog.md, themes.md, demo.md, images/
 ```
 
 ```bash
