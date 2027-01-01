@@ -84,6 +84,19 @@ mdview docs/demo.md
 After installing, `.md` and `.mdx` files open with a double click (mdview registers `text/markdown` and `text/mdx`). If your file
 manager offers another program, pick mdview once under **Open with**. To remove it: `sudo apt remove mdview`.
 
+### Any other Linux: the AppImage, no build and no install
+
+From the [Releases page](https://github.com/BigBroData/mdview/releases) download the `.AppImage` of the latest release, make it
+executable and run it:
+
+```bash
+chmod +x mdview_*.AppImage && ./mdview_*.AppImage
+```
+
+An AppImage needs FUSE to run; most desktop distributions ship it, on a minimal one install `libfuse2` (Ubuntu 24.04+ and
+newer Debian: `libfuse2t64`). An `.rpm` for Fedora and
+openSUSE is attached to the releases too; it is built here but has not been tried on those systems.
+
 ### Any Linux: build from source
 
 You do not need a package to use mdview: build it yourself and run the binary. Three things are needed.
@@ -264,13 +277,17 @@ printf '#!/bin/sh\ncd "$(git rev-parse --show-toplevel)" || exit 1\nexec bun run
   > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 ```
 
-A release is one command, after ntfy's practice but strictly local: it re-runs the checks, bumps the version everywhere
-it lives (`package.json`, `tauri.conf.json`, `Cargo.toml`, this README), turns the hand-written "(unreleased)" changelog
-section into the release one (or generates it from the commit subjects), builds the `.deb`, writes its SHA-256 next to
-it and sets the `vX.Y.Z` tag — nothing is pushed:
+A release is one command, after ntfy's practice: it re-runs the checks, bumps the version everywhere it lives
+(`package.json`, `tauri.conf.json`, `Cargo.toml`, this README), turns the hand-written "(unreleased)" changelog section
+into the release one (or generates it from the commit subjects), builds the `.deb`, the `.AppImage` and the `.rpm`,
+writes a SHA-256 next to each and sets the `vX.Y.Z` tag. By default nothing leaves the machine; with `--publish` it also
+pushes the tag and creates the GitHub release with every package attached (needs `gh` logged in and the release notes
+at `docs/release-X.Y.Z.md`):
 
 ```bash
-bun run scripts/release.ts X.Y.Z --theme "…"   # --dry-run rehearses without writing or building the package
+bun run scripts/release.ts X.Y.Z --theme "…"             # local release
+bun run scripts/release.ts X.Y.Z --theme "…" --publish   # + the GitHub release
+bun run scripts/release.ts X.Y.Z --dry-run               # rehearsal: no writes, no build
 ```
 
 ## Why

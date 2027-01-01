@@ -33,16 +33,20 @@ mdview notes.md
 
 Remove it with `sudo apt remove mdview`. An installed 0.4.0 is upgraded in place.
 
-**Any other Linux:** build from source, with no package needed. Step by step instructions, including the system libraries
-for Fedora, Arch and openSUSE, are in the [README](../README.md#any-linux-build-from-source).
+**Any other Linux:** take the `.AppImage` from the table below — no installation, it just runs (FUSE required); an `.rpm`
+for Fedora and openSUSE is there too. Or build from source: step by step instructions, including the system libraries,
+are in the [README](../README.md#any-linux-build-from-source).
 
 ## Download
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
 | `mdview_0.4.1_amd64.deb` | 4.5 MiB | `38b206f5c98e9351badfd87a4d0d92ed5cf1d88b010fcfa3f44a1cc7cdfe43be` |
+| `mdview_0.4.1_amd64.AppImage` | 81 MiB | `4eef5412f1aee98812e531e1b9220e70b62bcc1a69529587c7fc193287fcceee` |
+| `mdview-0.4.1-1.x86_64.rpm` | 4.5 MiB | `154d665d13a8c20b43c26e74e970b4aee03ef6454c30a0cf353fdb0b6c64eceb` |
 
-Check the download with `sha256sum mdview_0.4.1_amd64.deb`.
+Check the download with `sha256sum <file>`. The `.AppImage` runs on any Linux with FUSE (no installation); the `.rpm`
+is built here but has not been tried on a real Fedora or openSUSE system.
 
 ## Known limitations
 
