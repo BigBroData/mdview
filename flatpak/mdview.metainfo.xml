@@ -17,7 +17,9 @@
     <p>The app works fully offline: no background servers, no open ports, no accounts. The only
     network requests it makes are the https:// images a document itself refers to.</p>
   </description>
-  <developer_name translatable="no">BigBroData</developer_name>
+  <developer id="io.github.BigBroData">
+    <name translatable="no">BigBroData</name>
+  </developer>
   <launchable type="desktop-id">io.github.BigBroData.mdview.desktop</launchable>
   <url type="homepage">https://github.com/BigBroData/mdview</url>
   <url type="bugtracker">https://github.com/BigBroData/mdview/issues</url>
