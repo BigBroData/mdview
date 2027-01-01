@@ -19,6 +19,8 @@ sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 command: mdview
 finish-args:
+  # https:// images inside documents are the app's only network use.
+  - --share=network
   - --share=ipc
   - --socket=fallback-x11
   - --socket=wayland

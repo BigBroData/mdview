@@ -637,9 +637,10 @@ verified through the BigBroData GitHub organisation) and an AUR `mdview-bin` pac
 sandbox, which has Node but no Bun, so the client bundler moved from Bun's API to esbuild running
 under plain Node (see the build commit); Bun remains the development runner, and both runners
 produce a byte-equal `dist/`. The runtime is `org.gnome.Platform//51` (WebKitGTK 4.1 included);
-dependencies are vendored offline via the flatpak-builder-tools generators
-(`flatpak/node-sources.json` from `package-lock.json`, `flatpak/cargo-sources.json` from
-`Cargo.lock`). The sandbox opens the home folder (`--filesystem=home`) — the app reads documents
+Rust dependencies are vendored offline via `flatpak/cargo-sources.json` (generated from
+`Cargo.lock`), and the npm packages ship as one vendored tarball - `mdview-node-modules.tar.gz`
+(see docs/flatpak.md): flatpak-node-generator silently drops packages in npm ≥ 11 lockfiles,
+which no longer carry `resolved`/`integrity`. The sandbox opens the home folder (`--filesystem=home`) — the app reads documents
 by path and its themes from `~/.config/mdview`. The Tauri identifier deliberately stays
 `dev.mdview.viewer` (the single-instance plugin keys off it; Flathub only requires the app id in
 the desktop file, metainfo and icon). The local test build and the Flathub submission steps are in

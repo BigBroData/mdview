@@ -48,7 +48,7 @@ After any change to npm dependencies (`bun.lock` / `package.json`):
 
 ```bash
 rm -rf node_modules && bun install --frozen-lockfile
-npm i --no-save --force @esbuild/linux-arm64@0.28.2   # the second esbuild platform
+npm i --no-save --no-package-lock --force @esbuild/linux-arm64@0.28.2   # the second esbuild platform
 tar czf mdview-node-modules.tar.gz node_modules
 sha256sum mdview-node-modules.tar.gz                  # put this into the manifest's sha256
 ```
@@ -69,8 +69,10 @@ the refreshed catalog together with the dependency change.
 ## To publish on Flathub
 
 1. Point the manifest's git source at the GitHub repository and the release tag instead of the
-   local checkout (the comment in the manifest marks the place), commit the manifest together with
-   the refreshed catalogs, and push the tag.
+   local checkout (the comment in the manifest marks the place), switch the node_modules archive
+   source to the release-asset URL with its checksum, commit the manifest together with the
+   refreshed catalogs, and push the tag. Optionally add `x-checker-data` (type: git with a
+   tag pattern) so Flathub suggests updates.
 2. Fork [flathub/flathub](https://github.com/flathub/flathub), clone it with `--branch=new-pr`,
    create a branch named after the app id, add `io.github.BigBroData.mdview.yml` and the metainfo
    (the build server reuses the manifest's own sources for everything else), and open a pull
