@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=mdview
+Comment=Lightweight Markdown viewer
+Exec=mdview %F
+Icon=io.github.BigBroData.mdview
+Terminal=false
+Categories=Utility;
+StartupWMClass=mdview
+MimeType=text/markdown;text/mdx;

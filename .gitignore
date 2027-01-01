@@ -32,3 +32,10 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# Flatpak local build artifacts
+build-dir/
+.flatpak-builder/
+
+# Vendored node_modules for the Flatpak build (see docs/flatpak.md)
+mdview-node-modules.tar.gz

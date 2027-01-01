@@ -627,3 +627,20 @@ The documents say "on hover" only. Related hardening from the review: `data-sour
 sanitized documents (FORBID_ATTR) - they are the viewer's runtime marks, and a forged `data-source` would put other
 text on the clipboard than what is on the screen; the search filter skips the button labels (`searchable()`), so they
 cannot become phantom matches; and only one button shows "Copied" at a time.
+
+## Flatpak and AUR packaging (version 4)
+
+The owner initially stayed with a `.deb` only, and Flatpak was listed as rejected. The decision
+changed: mdview now ships a Flathub manifest (`flatpak/`, app id `io.github.BigBroData.mdview`,
+verified through the BigBroData GitHub organisation) and an AUR `mdview-bin` package
+(`packaging/arch/`). Flathub requires free-software apps to be built from source inside their
+sandbox, which has Node but no Bun, so the client bundler moved from Bun's API to esbuild running
+under plain Node (see the build commit); Bun remains the development runner, and both runners
+produce a byte-equal `dist/`. The runtime is `org.gnome.Platform//51` (WebKitGTK 4.1 included);
+dependencies are vendored offline via the flatpak-builder-tools generators
+(`flatpak/node-sources.json` from `package-lock.json`, `flatpak/cargo-sources.json` from
+`Cargo.lock`). The sandbox opens the home folder (`--filesystem=home`) — the app reads documents
+by path and its themes from `~/.config/mdview`. The Tauri identifier deliberately stays
+`dev.mdview.viewer` (the single-instance plugin keys off it; Flathub only requires the app id in
+the desktop file, metainfo and icon). The local test build and the Flathub submission steps are in
+`docs/flatpak.md`; the AUR publication steps are in `docs/aur.md`.

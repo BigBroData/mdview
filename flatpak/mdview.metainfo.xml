@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.BigBroData.mdview</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>mdview</name>
+  <summary>A small, fast Markdown viewer and editor for Linux</summary>
+  <description>
+    <p>mdview is a desktop Markdown viewer and editor. Double-click a .md file to read it; press
+    Ctrl+E to edit it with a live preview beside the text, and Ctrl+S to save.</p>
+    <p>Reading: GitHub-flavoured Markdown (tables, task lists, strikethrough), KaTeX math,
+    Mermaid diagrams drawn in the colours of the current theme, code highlighting with a per-block
+    copy button, MDX files, links between documents with back/forward history, live reload, full-text
+    search, a contents panel, light and dark themes and extra themes as plain CSS files.</p>
+    <p>Editing: a CodeMirror 6 editor with a preview that scrolls together with the text, tabs with
+    per-tab undo history, and unsaved changes that are never lost silently.</p>
+    <p>The app works fully offline: no background servers, no open ports, no accounts. The only
+    network requests it makes are the https:// images a document itself refers to.</p>
+  </description>
+  <developer_name translatable="no">BigBroData</developer_name>
+  <launchable type="desktop-id">io.github.BigBroData.mdview.desktop</launchable>
+  <url type="homepage">https://github.com/BigBroData/mdview</url>
+  <url type="bugtracker">https://github.com/BigBroData/mdview/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/BigBroData/mdview/main/docs/images/edit.png</image>
+      <caption>The editor with a live preview</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/BigBroData/mdview/main/docs/images/start.png</image>
+      <caption>The start screen with every command and its keys</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/BigBroData/mdview/main/docs/images/diagram.png</image>
+      <caption>A Mermaid diagram in the colours of the theme</caption>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>mdview</binary>
+    <mediatype>text/markdown</mediatype>
+    <mediatype>text/mdx</mediatype>
+  </provides>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>markdown</keyword>
+    <keyword>editor</keyword>
+    <keyword>viewer</keyword>
+    <keyword>text</keyword>
+  </keywords>
+  <releases>
+    <release version="0.4.1" date="2026-12-29"/>
+    <release version="0.4.0" date="2026-12-29"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

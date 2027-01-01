@@ -7,13 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": [
-      "**",
-      "!**/*.md",
-      "!dist",
-      "!flatpak/node-sources.json",
-      "!flatpak/cargo-sources.json"
-    ]
+    "includes": ["**", "!**/*.md", "!dist", "!flatpak/cargo-sources.json"]
   },
   "formatter": {
     "enabled": true,

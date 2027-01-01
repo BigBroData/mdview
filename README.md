@@ -257,8 +257,10 @@ src/client/   the page: styles and browser code; platform/ is the "browser or Ta
 src-tauri/    the Tauri 2 shell (Rust), package config, .desktop template
 tests/        bun test; tests/fixtures holds sample documents
 scripts/      release.ts: one local release command (version, changelog, .deb, tag)
+flatpak/      the Flathub manifest and metadata (io.github.BigBroData.mdview)
+packaging/    packaging/arch: the AUR mdview-bin PKGBUILD
 docs/         decisions.md (why it is like this), backlog.md (what is postponed),
-              changelog.md, themes.md, demo.md, images/
+              flatpak.md, aur.md, changelog.md, themes.md, demo.md, images/
 ```
 
 ```bash
