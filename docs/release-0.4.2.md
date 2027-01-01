@@ -46,9 +46,9 @@ are in the [README](../README.md#any-linux-build-from-source).
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
-| `mdview_0.4.2_amd64.deb` | — | — |
-| `mdview_0.4.2_amd64.AppImage` | — | — |
-| `mdview-0.4.2-1.x86_64.rpm` | — | — |
+| `mdview_0.4.2_amd64.deb` | 4.5 MiB | `4b5aea5d1318334fb411f94e02ce43ec0ef311aee1bd6545b7844c69c76d37f1` |
+| `mdview_0.4.2_amd64.AppImage` | 81 MiB | `d7f18045c1b05ecd63b4995df6592285bb7152f6d999095b13eae76a591e108b` |
+| `mdview-0.4.2-1.x86_64.rpm` | 4.5 MiB | `a1645ecfe93c3cd2b5c75f4309c302627f038df873440ab3bd93064555f5bcec` |
 
 Check the download with `sha256sum <file>`.
 

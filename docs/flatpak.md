@@ -17,6 +17,12 @@ Bun stays the development runner; `bun run build` runs the same file.
 
 ## Test a build locally
 
+The manifest's sources point at the current release (that is what Flathub builds). To test a
+local change, switch the git source back to the local checkout (`type: git`,
+`url: /home/archi/My-mdview/mdview`, `branch: main`) and the archive source to the local tarball
+(`url: file:///home/archi/My-mdview/mdview/mdview-node-modules.tar.gz`), build, and switch them
+back before committing.
+
 One-time setup (~2 GB of runtimes from Flathub):
 
 ```bash

@@ -1,13 +1,11 @@
-# The Flathub manifest of mdview. Local test build (from the branch the source points at):
+# The Flathub manifest of mdview (the sources point at the v0.4.2 release).
+# Local test build and the regeneration of the dependency sources: docs/flatpak.md.
 #
 #   flatpak run org.flatpak.Builder --user --force-clean --install-deps-from=flathub \
 #     --repo=/tmp/mdview-flatpak-repo build-dir flatpak/io.github.BigBroData.mdview.yml
 #
 #   flatpak-builder-lint manifest flatpak/io.github.BigBroData.mdview.yml
 #   flatpak-builder-lint appstream flatpak/mdview.metainfo.xml
-#
-# For the Flathub submission the git source below points at the GitHub repository with a
-# release tag instead of the local checkout (see docs/flatpak.md, "To publish").
 id: io.github.BigBroData.mdview
 runtime: org.gnome.Platform
 runtime-version: "51"
@@ -53,20 +51,20 @@ modules:
       - install -Dm644 flatpak/mdview.metainfo.xml /app/share/metainfo/io.github.BigBroData.mdview.metainfo.xml
       - install -Dm644 LICENSE /app/share/licenses/io.github.BigBroData.mdview/LICENSE
     sources:
-      # For the local test build: the local git checkout (any pushed state of main).
-      # For Flathub: type: git url https://github.com/BigBroData/mdview.git + tag of the release.
       - type: git
-        url: /home/archi/My-mdview/mdview
-        branch: main
+        url: https://github.com/BigBroData/mdview.git
+        tag: v0.4.2
+        x-checker-data:
+          type: git
+          tag-pattern: "^v([\\d.]+)$"
       # The Rust dependency catalog, generated from src-tauri/Cargo.lock; a manifest-relative
       # path, so it sits next to this file.
       - cargo-sources.json
       # The npm packages, vendored as one tarball: `bun install --frozen-lockfile` plus the
-      # second-platform esbuild binary (see docs/flatpak.md). For the local test build the URL
-      # is the file next to the repository; for Flathub it is a release asset:
-      #   url: https://github.com/BigBroData/mdview/releases/download/<tag>/mdview-node-modules.tar.gz
+      # second-platform esbuild binary; regenerated and re-attached at every release
+      # (see docs/flatpak.md).
       - type: archive
-        url: file:///home/archi/My-mdview/mdview/mdview-node-modules.tar.gz
+        url: https://github.com/BigBroData/mdview/releases/download/v0.4.2/mdview-node-modules.tar.gz
         sha256: ab2db584e8f90694a2134618f72945478d2438e113a08f089c046fd2e40c227d
         strip-components: 0
         dest: .

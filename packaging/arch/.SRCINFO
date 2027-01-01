@@ -1,6 +1,6 @@
 pkgbase = mdview-bin
 	pkgname = mdview-bin
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	pkgdesc = Lightweight, offline-first Markdown viewer and editor (prebuilt)
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = mdview-bin
 	depends = gtk3
 	depends = shared-mime-info
 	depends = hicolor-icon-theme
-	provides = mdview=0.4.1
+	provides = mdview=0.4.2
 	conflicts = mdview
 	options = !strip
-	source_x86_64 = mdview_0.4.1_amd64.deb::https://github.com/BigBroData/mdview/releases/download/v0.4.1/mdview_0.4.1_amd64.deb
-	sha256sums_x86_64 = 38b206f5c98e9351badfd87a4d0d92ed5cf1d88b010fcfa3f44a1cc7cdfe43be
+	source_x86_64 = mdview_0.4.2_amd64.deb::https://github.com/BigBroData/mdview/releases/download/v0.4.2/mdview_0.4.2_amd64.deb
+	sha256sums_x86_64 = 4b5aea5d1318334fb411f94e02ce43ec0ef311aee1bd6545b7844c69c76d37f1
