@@ -1,0 +1,35 @@
+# Maintainer: BigBroData <sheyhali34@gmail.com>
+# Prebuilt package: installs the .deb from the GitHub release byte for byte.
+# To update a release: bump pkgver, refresh the source URL and the sha256, then run
+# `updpkgsums` (or edit sha256sums_x86_64) and regenerate .SRCINFO with `makepkg --printsrcinfo`.
+pkgname=mdview-bin
+pkgver=0.4.1
+pkgrel=1
+pkgdesc="Lightweight, offline-first Markdown viewer and editor (prebuilt)"
+arch=(x86_64)
+url="https://github.com/BigBroData/mdview"
+license=(MIT)
+depends=(
+  webkit2gtk-4.1
+  gtk3
+  shared-mime-info
+  hicolor-icon-theme
+)
+provides=("mdview=$pkgver")
+conflicts=(mdview)
+# The binary ships stripped already; makepkg must not touch it (this is a -bin package).
+options=("!strip")
+source_x86_64=("mdview_${pkgver}_amd64.deb::https://github.com/BigBroData/mdview/releases/download/v${pkgver}/mdview_${pkgver}_amd64.deb")
+sha256sums_x86_64=("38b206f5c98e9351badfd87a4d0d92ed5cf1d88b010fcfa3f44a1cc7cdfe43be")
+
+package() {
+  cd "$srcdir"
+  # The .deb is an ar archive carrying control.tar.gz and data.tar.gz; data.tar.gz holds /usr.
+  # The data.tar.* glob survives a future change of the compression.
+  bsdtar -xf "mdview_${pkgver}_amd64.deb" data.tar.*
+  mkdir -p "$pkgdir/usr"
+  bsdtar -xf data.tar.* -C "$pkgdir"
+  # The licence travels inside the deb as /usr/share/doc/mdview/copyright; Arch expects it
+  # under /usr/share/licenses/<pkgname>. Move it, so it is not in the package twice.
+  mv "$pkgdir/usr/share/doc/mdview/copyright" "$pkgdir/usr/share/licenses/mdview-bin/copyright"
+}
