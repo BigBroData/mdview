@@ -8,7 +8,7 @@
 #   flatpak-builder-lint appstream flatpak/mdview.metainfo.xml
 id: io.github.BigBroData.mdview
 runtime: org.gnome.Platform
-runtime-version: "51"
+runtime-version: "49"
 sdk: org.gnome.Sdk
 # The branch is chosen by the SDK's own metadata (its [Extension] declares version = 26.08);
 # a version suffix here would be read as part of the extension name and fail.
@@ -17,6 +17,11 @@ sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 command: mdview
 finish-args:
+  # WebKitGTK 2.48 renders a black window on NVIDIA/GBM setups where buffer
+  # allocation fails; shared-memory rendering is the working path (the classic
+  # escape-hatch env vars were removed in this WebKitGTK series).
+  - --env=WEBKIT_FORCE_SHM=1
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
   # https:// images inside documents are the app's only network use.
   - --share=network
   - --share=ipc
@@ -41,7 +46,9 @@ modules:
       # The Rust shell: crates come from the vendored sources above.
       - |
         mkdir -p .cargo && printf '[source.crates-io]\nreplace-with = "vendored-sources"\n\n[source.vendored-sources]\ndirectory = "cargo/vendor"\n' > .cargo/config.toml
-      - cargo build --release --offline --manifest-path src-tauri/Cargo.toml
+      # `custom-protocol` embeds the frontend assets: without it the build is a dev build
+      # that navigates to the devUrl (127.0.0.1) instead of showing the app.
+      - cargo build --release --offline --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
       # Install the pieces (the binary embeds dist/, the page is already inside it).
       - install -Dm755 src-tauri/target/release/mdview /app/bin/mdview
       - install -Dm644 flatpak/io.github.BigBroData.mdview.desktop /app/share/applications/io.github.BigBroData.mdview.desktop
@@ -52,8 +59,8 @@ modules:
       - install -Dm644 LICENSE /app/share/licenses/io.github.BigBroData.mdview/LICENSE
     sources:
       - type: git
-        url: https://github.com/BigBroData/mdview.git
-        tag: v0.4.2
+        url: /home/archi/My-mdview/mdview
+        branch: main
         x-checker-data:
           type: git
           tag-pattern: "^v([\\d.]+)$"
@@ -64,7 +71,7 @@ modules:
       # second-platform esbuild binary; regenerated and re-attached at every release
       # (see docs/flatpak.md).
       - type: archive
-        url: https://github.com/BigBroData/mdview/releases/download/v0.4.2/mdview-node-modules.tar.gz
+        url: file:///home/archi/My-mdview/mdview/mdview-node-modules.tar.gz
         sha256: ab2db584e8f90694a2134618f72945478d2438e113a08f089c046fd2e40c227d
         strip-components: 0
         dest: .
