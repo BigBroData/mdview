@@ -39,3 +39,5 @@ build-dir/
 
 # Vendored node_modules for the Flatpak build (see docs/flatpak.md)
 mdview-node-modules.tar.gz
+# Video recordings live as release assets, not in git
+mdview-flatpak-demo.webm
