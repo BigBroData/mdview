@@ -453,7 +453,7 @@ rule as the second one (0.N.0 = version N), commits with the `v3:` prefix, tag `
 - *Code highlighting in the editor.* `lang-markdown` got `codeLanguages` (`code-languages.ts`): 17 languages (JS/TS, Python, JSON,
   CSS, HTML, Rust, Shell, YAML, TOML, Go, C, C++, Java, C#, SQL, Diff) are loaded on first encounter as separate chunks
   (`import()`), the colours are the same `--tok-*` as in the preview, so themes colour them too.
-- *The client build is split into chunks* (`splitting: true`, `chunk-*.js`): the Bun server serves them by name, `build.ts` writes to `dist/`.
+- *The client build is split into chunks* (`splitting: true`, `chunk-*.js`): the Bun server serves them by name, `build.js` writes to `dist/` (the bundler is esbuild now, run by Node or Bun).
   The startup `client.js` became smaller (688 KB versus 1124 KB), the heavy parts load on demand. The window's security policy was not changed
   (`script-src 'self'` allows its own chunks).
 - *Raw HTML.* Enabled only in plain Markdown (in `.mdx` the tags are handled by `mdx.ts`) and only when the document contains raw HTML:

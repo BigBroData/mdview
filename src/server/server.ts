@@ -1,6 +1,6 @@
 import { basename, dirname, extname, resolve } from "node:path";
 import { isDocumentPath } from "../client/links.ts";
-import { buildClient, KATEX_DIST, readIndexHtml } from "./client-bundle.ts";
+import { buildClient, KATEX_DIST, readIndexHtml } from "./client-bundle.js";
 import { resolveAsset } from "./paths.ts";
 import { listThemes, themesDir } from "./themes.ts";
 import { watchDocument } from "./watch.ts";

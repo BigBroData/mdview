@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildClient } from "../src/server/client-bundle.ts";
+import { buildClient } from "../src/server/client-bundle.js";
 
 describe("client bundle", () => {
   test("lazy parts are separate files that the entry points to", async () => {
