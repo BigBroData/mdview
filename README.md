@@ -16,8 +16,9 @@ an optional CLI mode shows a read-only preview through a temporary local server.
 | ![Start screen with all commands and their keys](docs/images/start.png) | ![A flowchart drawn by Mermaid](docs/images/diagram.png) |
 
 The screenshots show the demo document, [docs/demo.md](docs/demo.md): open it with `mdview docs/demo.md` to see the same page.
-A multi-file demo (links between files, anchors into other files, back/forward history, a search word) is the chain
-[docs/demo-A.md](docs/demo-A.md) → [demo-B.md](demo-B.md) → [demo-C.md](demo-C.md).
+The demo is two files linked to each other — [docs/demo.md](docs/demo.md) and
+[docs/demo-B.mdx](docs/demo-B.mdx): between them they exercise the whole feature set, including MDX,
+cross-file links and anchors, images and the editor round-trip.
 
 ## Features
 

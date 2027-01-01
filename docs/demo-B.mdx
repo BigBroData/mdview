@@ -1,0 +1,64 @@
+# Part B: MDX and more
+
+You came from [demo.md](demo.md) — `Alt+←` returns there, to the same place. This second file shows the
+rest of the showcase: MDX, more languages, and an honest editor round-trip.
+
+## MDX, gently
+
+This file ends in `.mdx`, so module lines and JSX tags are shown, not hidden:
+
+import { Chart } from "../charts/revenue";
+import { beacon } from "../util/lights";
+
+export const year = 2026;
+
+The lines above are module code — mdview shows them as a quiet block, because components are never
+executed. A JSX tag in text, <Button label="Ship it"/>, becomes a small chip; <Badge>new</Badge> the same.
+
+## More languages
+
+The highlighting follows the fence, in the viewer and in the editor:
+
+```rust
+#[derive(Debug)]
+struct Beacon {
+    name: String,
+    lit: bool,
+}
+
+impl Beacon {
+    fn signal(&self) -> String {
+        format!("{}: {}", self.name, if self.lit { "lit" } else { "dark" })
+    }
+}
+```
+
+```json
+{
+  "beacons": [
+    { "name": "north", "lit": true },
+    { "name": "east", "lit": false }
+  ]
+}
+```
+
+## Images with width
+
+The repository banner, sized through raw HTML:
+
+<img src="social-preview.png" width="480" alt="mdview repository banner">
+
+## More languages, again — the anchor target
+
+[This link from demo.md](demo.md#more-languages) lands on this very heading. The beacon is lit here too:
+search for **beacon** across the two files and both matches are found.
+
+## The editor round-trip
+
+1. Press `Ctrl+E`: this file becomes a CodeMirror editor with a live preview beside it.
+2. Type a line — the preview follows your cursor.
+3. `Ctrl+S` saves; if the file changed on disk underneath you, mdview warns before overwriting.
+4. `Ctrl+E` (or **Done**) returns to reading.
+
+Every tab keeps its own text, cursor and undo history — [open demo.md](demo.md) in a second tab and
+switch with `Ctrl+Tab`.

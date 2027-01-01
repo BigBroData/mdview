@@ -1,4 +1,4 @@
-# AUR (Arch Linux)
+№# Flatpak build works# AUR (Arch Linux)
 
 `packaging/arch/` holds the AUR package `mdview-bin`: it downloads the `.deb` of a release and
 installs it byte for byte (the binary, the icons, the desktop entry, the MIME registration and the
