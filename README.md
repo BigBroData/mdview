@@ -273,6 +273,18 @@ it and sets the `vX.Y.Z` tag — nothing is pushed:
 bun run scripts/release.ts X.Y.Z --theme "…"   # --dry-run rehearses without writing or building the package
 ```
 
+## Why
+
+I tried quite a few Markdown viewers and editors over time, and none of them felt quite right. For the most part, I ended
+up using gedit as a universal tool for both reading and quick edits. Still, I always wanted a dedicated app to read Markdown
+cleanly and fast — and built-in editing became the next natural requirement, simply because I didn't want to jump into
+another program just to fix a few lines.
+
+I realized I had the experience to build the exact tool I was missing in a short amount of time. Figuring that other Linux
+users probably run into the same annoyance, I decided to keep the project open-source and share it. I have relied on
+open-source operating systems and software for years, so being able to contribute something genuinely useful back to the
+community is something I take pride in.
+
 ## License
 
 MIT, © 2026 BigBroData. The full text is in [LICENSE](LICENSE): you may use, change, distribute and include the program in your own
