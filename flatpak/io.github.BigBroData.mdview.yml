@@ -17,10 +17,6 @@ sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 command: mdview
 finish-args:
-  # Newer WebKitGTK crashes on start where GBM buffer allocation fails; the software
-  # renderer path is the documented workaround (and keeps the app working on GPUs
-  # whose drivers reject the buffer).
-  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
   # https:// images inside documents are the app's only network use.
   - --share=network
   - --share=ipc
