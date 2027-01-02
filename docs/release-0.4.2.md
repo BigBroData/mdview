@@ -7,7 +7,7 @@ preview beside the text. The desktop app works fully offline: no background serv
 
 ## Highlights
 
-- **Flatpak package** (`io.github.BigBroData.mdview`): built from source against the GNOME 51 runtime, ready for Flathub.
+- **Flatpak package** (`io.github.BigBroData.mdview`): built from source against the GNOME 49 runtime, ready for Flathub.
   The sandbox opens the home folder and the network only for the `https://` images a document refers to.
 - **AUR package** (`mdview-tauri`): the released `.deb` installed byte for byte on Arch.
 - **Every release now ships `.deb`, `.AppImage` and `.rpm`**, each with a `.sha256` next to it, built by one command —

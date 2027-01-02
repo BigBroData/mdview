@@ -26,12 +26,12 @@ back before committing.
 One-time setup (~2 GB of runtimes from Flathub):
 
 ```bash
-flatpak install --user flathub org.flatpak.Builder org.gnome.Platform//51 org.gnome.Sdk//51 \
+flatpak install --user flathub org.flatpak.Builder org.gnome.Platform//49 org.gnome.Sdk//49 \
   org.freedesktop.Sdk.Extension.node24//26.08 org.freedesktop.Sdk.Extension.rust-stable//26.08
 ```
 
 (the extension branch must be one the SDK accepts — check with
-`flatpak metadata --runtime org.gnome.Sdk//51 | grep -A6 Extension` if the install complains)
+`flatpak metadata --runtime org.gnome.Sdk//49 | grep -A6 Extension` if the install complains)
 
 Then build (~20–40 minutes: cargo compiles the whole tree with LTO inside the sandbox):
 

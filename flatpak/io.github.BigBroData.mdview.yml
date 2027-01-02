@@ -59,8 +59,9 @@ modules:
       - install -Dm644 LICENSE /app/share/licenses/io.github.BigBroData.mdview/LICENSE
     sources:
       - type: git
-        url: /home/archi/My-mdview/mdview
-        branch: main
+        url: https://github.com/BigBroData/mdview.git
+        tag: v0.4.2
+        commit: c2a8733af0e20618954584972b92c7204c104c44
         x-checker-data:
           type: git
           tag-pattern: "^v([\\d.]+)$"
@@ -71,7 +72,7 @@ modules:
       # second-platform esbuild binary; regenerated and re-attached at every release
       # (see docs/flatpak.md).
       - type: archive
-        url: file:///home/archi/My-mdview/mdview/mdview-node-modules.tar.gz
+        url: https://github.com/BigBroData/mdview/releases/download/v0.4.2/mdview-node-modules.tar.gz
         sha256: ab2db584e8f90694a2134618f72945478d2438e113a08f089c046fd2e40c227d
         strip-components: 0
         dest: .

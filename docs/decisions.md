@@ -637,7 +637,12 @@ verified through the BigBroData GitHub organisation) and an AUR `mdview-tauri` p
 and an unrelated `mdview-bin`). Flathub requires free-software apps to be built from source inside their
 sandbox, which has Node but no Bun, so the client bundler moved from Bun's API to esbuild running
 under plain Node (see the build commit); Bun remains the development runner, and both runners
-produce a byte-equal `dist/`. The runtime is `org.gnome.Platform//51` (WebKitGTK 4.1 included);
+produce a byte-equal `dist/`. The runtime is `org.gnome.Platform//49` — deliberately not the
+newest: WebKitGTK in the GNOME 51 runtime fails to allocate GBM buffers on NVIDIA driver 580
+setups and removed the non-accelerated escape hatch, while 49 with `WEBKIT_FORCE_SHM=1` +
+`WEBKIT_DISABLE_DMABUF_RENDERER=1` is verified by a live run on the affected hardware
+(49 no longer appears in the Flathub remote listing — only 50 and 51 do; if the build server
+rejects it, the next step is 50/51 plus a re-verification of NVIDIA rendering);
 Rust dependencies are vendored offline via `flatpak/cargo-sources.json` (generated from
 `Cargo.lock`), and the npm packages ship as one vendored tarball - `mdview-node-modules.tar.gz`
 (see docs/flatpak.md): flatpak-node-generator silently drops packages in npm ≥ 11 lockfiles,
